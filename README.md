@@ -38,3 +38,7 @@ Register a [Cloud project for Earth Engine](https://developers.google.com/earth-
     python -m src.data.check_earth_engine --project YOUR_PROJECT_ID --authenticate
 
 The default query uses pilot_bbox and 1 July through 30 September 2022 UTC. It lists intersecting IW VV/VH radar scenes, counts IMERG and SMAP images and lists NASADEM bands. These metadata checks do not confirm pixel coverage, download imagery or supply labels. No NASA password is needed for this route.
+
+## Mingora pilot results
+
+See [PILOT.md](PILOT.md) for the three observed dates, local comparison viewer, source limitations and commands. See [LABELS.md](LABELS.md) for candidate field observations and an unsent data request.
