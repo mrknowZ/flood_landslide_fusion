@@ -1,6 +1,6 @@
-﻿# Flood and landslide mapping in Northern Pakistan
+# Flood and landslide mapping in Northern Pakistan
 
-This research prototype produces two maps from the same satellite observations. One estimates flood inundation. The other scores terrain for rainfall-related landslides. The pilot focuses on Swat and Kohistan.
+This research prototype produces two maps from the same satellite observations. One estimates flood inundation. The other scores terrain for rainfall-related landslides. The [selected study area](SITE_SELECTION.md) is the Swat River corridor from Mingora to Bahrain, including tributary settlements. Muzaffarabad is a candidate for external validation.
 
 **Evidence so far** — local trials used synthetic scenes. The example export named hazard_map_2024.tif is simulated. No real-world accuracy or warning capability has been established.
 

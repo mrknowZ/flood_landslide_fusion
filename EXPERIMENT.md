@@ -4,7 +4,7 @@
 
 ## 1. Define the endpoints and check feasibility
 
-Start with the configured Swat/Kohistan pilot box. Verify actual basin boundaries and expand within the regional box if needed. Use one Sentinel-1 acquisition time T per scene. Map new inundation at T excluding permanent water, and rank terrain for documented rainfall-triggered landslides in the preceding seven days through T. The second endpoint is event-conditioned and retrospective. Post-failure SAR may reveal scars. Evaluate a pre-event SAR variant before making any claim about prospective susceptibility.
+Use the [selected Swat corridor](SITE_SELECTION.md) from Mingora to Bahrain. The configured box is for acquisition only. Verify district and basin boundaries before reporting. Reserve Muzaffarabad for external comparison if independent labels become available. Use one Sentinel-1 acquisition time T per scene. Map new inundation at T excluding permanent water, and rank terrain for documented rainfall-triggered landslides in the preceding seven days through T. The second endpoint is event-conditioned and retrospective. Post-failure SAR may reveal scars. Evaluate a pre-event SAR variant before making any claim about prospective susceptibility.
 
 Build a catalog of storms independently of model scores. Include surveyed negative areas and quiet dates. Record storm ID, basin polygon, UTC times, sensor scene IDs, processing version, data release time, coverage, license, annotator and review status. Keep a log of rejected scenes and reasons.
 
