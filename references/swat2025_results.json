@@ -1,0 +1,47 @@
+{
+  "date": "2025-08-20",
+  "reference": "UNOSAT 4177 satellite agreement only, no field validation",
+  "valid": 276895,
+  "positive": 4055,
+  "gap_m": 1500,
+  "folds": {
+    "west": {
+      "training": 169455,
+      "tested": 87690,
+      "positive": 1896,
+      "prevalence": 0.021621621621621623,
+      "average_precision": {
+        "terrain": 0.05963822906994218,
+        "terrain_radar": 0.06873832811767575,
+        "full": 0.07440944083045034
+      }
+    },
+    "central": {
+      "training": 136275,
+      "tested": 101120,
+      "positive": 1750,
+      "prevalence": 0.017306170886075948,
+      "average_precision": {
+        "terrain": 0.05032760883339345,
+        "terrain_radar": 0.08688582113820156,
+        "full": 0.09722525016673736
+      }
+    },
+    "east": {
+      "training": 169060,
+      "tested": 88085,
+      "positive": 409,
+      "prevalence": 0.004643242322756428,
+      "average_precision": {
+        "terrain": 0.006040962270969982,
+        "terrain_radar": 0.034072699738551454,
+        "full": 0.08742627924596269
+      }
+    }
+  },
+  "mean_ap": {
+    "terrain": 0.0386689333914352,
+    "terrain_radar": 0.06323228299814292,
+    "full": 0.08635365674771679
+  }
+}

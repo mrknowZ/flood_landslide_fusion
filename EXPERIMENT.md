@@ -1,6 +1,6 @@
 # Northern Pakistan multi-hazard study
 
-**Status — proposed protocol, no field results.** Freeze a dated copy and the inventory checksum before fitting models. This study maps conditions at an observation time. It cannot demonstrate advance warning.
+**Status — proposed joint protocol.** The [2025 flood-only experiment](SWAT2025.md) is a separate development study. Exclude that event from future untouched tests. Freeze a dated copy and the inventory checksum before fitting models. This study maps conditions at an observation time. It cannot demonstrate advance warning.
 
 ## 1. Define the endpoints and check feasibility
 

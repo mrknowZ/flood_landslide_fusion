@@ -1,4 +1,4 @@
-"""Download a matched 12-day Sentinel-1 pair and antecedent weather for Mingora."""
+"""Download a matched 12-day Sentinel-1 pair and antecedent weather for Swat."""
 import argparse
 import hashlib
 import json
@@ -8,15 +8,18 @@ from pathlib import Path
 import ee
 import rasterio
 
-GRID = {"crsCode": "EPSG:32643", "dimensions": {"width": 448, "height": 448},
-        "affineTransform": {"scaleX": 30, "scaleY": -30,
-                            "translateX": 251700, "translateY": 3858540}}
+from .swat_grid import GRIDS
+
+GRID = GRIDS["mingora"]
 NAMES = ["elevation", "pre_vv", "pre_vh", "event_vv", "event_vh",
          "rain1", "rain3", "rain7", "surface", "root"]
 
 
-def fetch(day, out):
-    region = ee.Geometry.Rectangle([251700, 3845100, 265140, 3858540], "EPSG:32643", False)
+def fetch(day, out, grid=GRID):
+    x = grid["affineTransform"]["translateX"]
+    y = grid["affineTransform"]["translateY"]
+    width, height = grid["dimensions"]["width"], grid["dimensions"]["height"]
+    region = ee.Geometry.Rectangle([x, y - 30 * height, x + 30 * width, y], "EPSG:32643", False)
     radar = ee.ImageCollection("COPERNICUS/S1_GRD").filterBounds(region)
     radar = radar.filter(ee.Filter.eq("instrumentMode", "IW"))
     for band in ("VV", "VH"):
@@ -40,7 +43,7 @@ def fetch(day, out):
                 .filterDate(t.advance(-8, "hour"), t.advance(-90, "minute"))
                 .sort("system:time_start", False).first())
     dem = ee.Image("NASA/NASADEM_HGT/001").select("elevation")
-    meta = dict(grid=GRID, bands=NAMES, dem="NASA/NASADEM_HGT/001",
+    meta = dict(grid=grid, bands=NAMES, dem="NASA/NASADEM_HGT/001",
                 imerg="NASA/GPM_L3/IMERG_V07", smap_collection="NASA/SMAP/SPL4SMGP/008", pre=pre.id(), event=event.id(),
                 orbit=event.get("relativeOrbitNumber_start"), direction=event.get("orbitProperties_pass"),
                 event_utc=t.format(), rain_end_exclusive_utc=end.format(),
@@ -57,13 +60,15 @@ def fetch(day, out):
         raise ValueError("Incomplete IMERG series")
     print(info, flush=True)
     image = ee.Image.cat(*layers).rename(NAMES).toFloat().unmask(-9999, False)
-    blob = ee.data.computePixels({"expression": image, "fileFormat": "GEO_TIFF", "grid": GRID})
+    blob = ee.data.computePixels({"expression": image, "fileFormat": "GEO_TIFF", "grid": grid})
     out.mkdir(parents=True, exist_ok=True)
     tmp = out / "raw.partial.tif"
     tmp.write_bytes(blob)
     with rasterio.open(tmp, "r+") as ds:
-        if (ds.count, ds.width, ds.height, ds.crs.to_epsg()) != (10, 448, 448, 32643):
+        if (ds.count, ds.width, ds.height, ds.crs.to_epsg()) != (10, width, height, 32643):
             raise ValueError("Unexpected Earth Engine grid")
+        if tuple(ds.transform)[:6] != (30, 0, x, 0, -30, y):
+            raise ValueError("Unexpected origin or pixel size")
         ds.nodata = -9999
         ds.descriptions = tuple(NAMES)
         info["valid_pixels"] = [int(b.count()) for b in ds.read(masked=True)]

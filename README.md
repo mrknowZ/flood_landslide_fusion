@@ -2,7 +2,7 @@
 
 This research prototype produces two maps from the same satellite observations. One estimates flood inundation. The other scores terrain for rainfall-related landslides. The [selected study area](SITE_SELECTION.md) is the Swat River corridor from Mingora to Bahrain, including tributary settlements. Muzaffarabad is a candidate for external validation.
 
-**Evidence so far** — local trials used synthetic scenes. The example export named hazard_map_2024.tif is simulated. No real-world accuracy or warning capability has been established.
+**[August 2025 Swat study](SWAT2025.md)** — nine real feature stacks and a spatially blocked flood experiment using UNOSAT satellite reference polygons are complete. The dual-head network and hazard_map_2024.tif remain synthetic demonstrations. No field-validated accuracy or warning capability has been established.
 
 ## Start here
 
@@ -26,7 +26,7 @@ From the repository root on Windows with Python 3.12:
 
 Keep real credentials outside Git. Set EARTHDATA_USERNAME and EARTHDATA_PASSWORD in your local environment for acquisition. The synthetic trial does not require them. Raw data, checkpoints, exports and logs are excluded from Git.
 
-## First real experiment
+## Next joint experiment
 
 Test whether rainfall and soil moisture improve mapping over radar and terrain alone. The three input combinations and split checks are implemented. The next milestone is an independently reviewed scene inventory with dated flood and landslide labels. Additional architecture baselines, partial-label support and a held-out event scorer remain planned work. Do not use the dashboard for emergency decisions.
 

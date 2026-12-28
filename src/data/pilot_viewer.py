@@ -15,7 +15,7 @@ def png(values, low, high, colors):
     data = np.stack([np.interp(np.where(valid, values, low), stops, c) for c in rgb.T])
     data[:, ~valid] = 24
     with MemoryFile() as mem:
-        with mem.open(driver="PNG", width=448, height=448, count=3, dtype="uint8") as dst:
+        with mem.open(driver="PNG", width=values.shape[1], height=values.shape[0], count=3, dtype="uint8") as dst:
             dst.write(data.astype("uint8"))
         return base64.b64encode(mem.read()).decode()
 

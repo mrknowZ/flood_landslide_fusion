@@ -1,4 +1,6 @@
-﻿# Independent event-label search: Swat, August 2022
+# Independent event-label search: Swat, August 2022
+
+For 2025 see the [UNOSAT satellite reference](UNOSAT.md) and [field evidence](FIELD.md). Those observations do not label the 2022 scenes.
 
 Pilot centre: 72.36° E, 34.78° N (Mingora). Search conducted 2026-12-28. No geographically and temporally verified, downloadable ground-truth labels were obtained. Satellite-derived masks are reference products, not field ground truth, and independence from a model's input imagery must be established before using them for validation.
 
