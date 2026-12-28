@@ -29,3 +29,12 @@ Keep real credentials outside Git. Set EARTHDATA_USERNAME and EARTHDATA_PASSWORD
 ## First real experiment
 
 Test whether rainfall and soil moisture improve mapping over radar and terrain alone. The three input combinations and split checks are implemented. The next milestone is an independently reviewed scene inventory with dated flood and landslide labels. Additional architecture baselines, partial-label support and a held-out event scorer remain planned work. Do not use the dashboard for emergency decisions.
+
+## Optional Earth Engine inventory
+
+Register a [Cloud project for Earth Engine](https://developers.google.com/earth-engine/guides/access), enable the API and replace YOUR_PROJECT_ID below. Sign in through Google when prompted. Omit --authenticate on later runs with saved credentials.
+
+    python -m pip install earthengine-api
+    python -m src.data.check_earth_engine --project YOUR_PROJECT_ID --authenticate
+
+The default query uses pilot_bbox and 1 July through 30 September 2022 UTC. It lists intersecting IW VV/VH radar scenes, counts IMERG and SMAP images and lists NASADEM bands. These metadata checks do not confirm pixel coverage, download imagery or supply labels. No NASA password is needed for this route.
