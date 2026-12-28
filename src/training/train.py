@@ -557,7 +557,8 @@ def build_dataloaders_from_scenes(
     batch_size: int = 8,
     num_workers: int = 0,
     stratified_oversample: bool = True,
-    augment_train: bool = True,
+    # Image gamma and geometric transforms can corrupt signed values and aspect.
+    augment_train: bool = False,
     channel_means: Sequence[float] | np.ndarray | None = None,
     channel_stds: Sequence[float] | np.ndarray | None = None,
 ) -> tuple[DataLoader, DataLoader | None]:

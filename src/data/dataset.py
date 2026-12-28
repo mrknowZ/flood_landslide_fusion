@@ -11,7 +11,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Sequence
 
-import albumentations as A
 import numpy as np
 import rasterio
 from rasterio.windows import Window
@@ -56,25 +55,6 @@ def _compute_starts(length: int, patch_size: int, stride: int) -> list[int]:
     return starts
 
 
-def _default_augmentations() -> A.Compose:
-    """Create D4 geometric augmentations + SAR spectral augmentations applied consistently to stack and dual masks."""
-    return A.Compose(
-        [
-            # D4 geometric transforms (applied to all channels together)
-            A.HorizontalFlip(p=0.5),
-            A.VerticalFlip(p=0.5),
-            A.RandomRotate90(p=0.5),
-            # SAR spectral augmentations (applied independently per SAR channel)
-            A.GaussNoise(var_limit=(10.0, 50.0), p=0.3),
-            A.RandomGamma(gamma_limit=(80, 120), p=0.3),
-            # Terrain/hydro mild augmentations
-            A.ElasticTransform(alpha_affine=1, p=0.2, border_mode=0),
-            A.Blur(blur_limit=3, p=0.2),
-        ],
-        additional_targets={"landslide_mask": "mask"},
-    )
-
-
 class FloodLandslideDataset(Dataset):
     """Multi-modal patch dataset returning split terrain/SAR/hydro tensors and dual masks."""
 
@@ -113,7 +93,7 @@ class FloodLandslideDataset(Dataset):
         self.min_pos_pixels = int(min_pos_pixels)
         self.stratified_oversample = bool(stratified_oversample)
         self.expected_channels = int(expected_channels)
-        self.augment_fn = _default_augmentations() if augment else None
+        self.augment = augment
 
         self.channel_means = (
             np.asarray(channel_means, dtype=np.float32).reshape(-1, 1, 1)
@@ -264,19 +244,20 @@ class FloodLandslideDataset(Dataset):
             self._read_patch_window(scene.landslide_mask_path, window, bands=1)[0] > 0.5
         ).astype(np.float32)
 
-        if self.augment_fn is not None:
-            hwc_stack = np.transpose(stack, (1, 2, 0))
-            augmented = self.augment_fn(
-                image=hwc_stack,
-                mask=flood,
-                landslide_mask=landslide,
-            )
-            stack = np.transpose(augmented["image"], (2, 0, 1)).astype(np.float32)
-            flood = augmented["mask"].astype(np.float32)
-            landslide = augmented["landslide_mask"].astype(np.float32)
+        if self.augment:
+            # Reflect unscaled east and north aspect components with their axes.
+            for axis, component in ((-1, 2), (-2, 3)):
+                if torch.rand(()).item() < 0.5:
+                    stack = np.flip(stack, axis).copy()
+                    stack[component] *= -1
+                    flood = np.flip(flood, axis)
+                    landslide = np.flip(landslide, axis)
 
         if self.channel_means is not None and self.channel_stds is not None:
             stack = ((stack - self.channel_means) / self.channel_stds).astype(np.float32)
+
+        if not np.isfinite(stack).all():
+            raise ValueError(f"Non-finite feature in {scene.stack_path} at {window}")
 
         x_terrain = torch.from_numpy(np.ascontiguousarray(stack[TERRAIN_SLICE])).float()
         x_sar = torch.from_numpy(np.ascontiguousarray(stack[SAR_SLICE])).float()

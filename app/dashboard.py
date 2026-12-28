@@ -534,7 +534,7 @@ def compute_hazard_statistics(
     landslide_thresh: float = 0.5,
     pixel_area_m2: float = 900.0,
 ) -> dict[str, Any]:
-    """Compute area (km²), percentages, mean/max probabilities, Dice, Hausdorff, and dual-hazard overlap."""
+    """Compute area (km²), percentages, mean/max probabilities, and dual-hazard overlap."""
     flood = np.asarray(flood_prob, dtype=np.float32)
     landslide = np.asarray(landslide_prob, dtype=np.float32)
     if flood.shape != landslide.shape:
@@ -568,14 +568,6 @@ def compute_hazard_statistics(
     compound_pixels = int(compound_mask.sum())
     any_pixels = int(any_mask.sum())
 
-    # Compute Dice scores at threshold
-    flood_dice = dice_score(flood_mask.astype(np.float32), valid_flood.astype(np.float32))
-    landslide_dice = dice_score(landslide_mask.astype(np.float32), valid_landslide.astype(np.float32))
-
-    # Compute Hausdorff distances on binary masks
-    flood_haus = hausdorff_distance(flood_mask.astype(np.float32), valid_flood.astype(np.float32))
-    landslide_haus = hausdorff_distance(landslide_mask.astype(np.float32), valid_landslide.astype(np.float32))
-
     return {
         "valid_pixels": n_valid_both,
         "total_area_km2": float(n_valid_both * pixel_area_km2),
@@ -584,15 +576,11 @@ def compute_hazard_statistics(
         "flood_pct": float(100.0 * flood_pixels / n_valid_flood) if n_valid_flood else 0.0,
         "flood_mean_prob": float(np.mean(flood_vals)) if n_valid_flood else 0.0,
         "flood_max_prob": float(np.max(flood_vals)) if n_valid_flood else 0.0,
-        "flood_dice": flood_dice,
-        "flood_hausdorff": flood_haus,
         "landslide_pixels": landslide_pixels,
         "landslide_area_km2": float(landslide_pixels * pixel_area_km2),
         "landslide_pct": float(100.0 * landslide_pixels / n_valid_landslide) if n_valid_landslide else 0.0,
         "landslide_mean_prob": float(np.mean(landslide_vals)) if n_valid_landslide else 0.0,
         "landslide_max_prob": float(np.max(landslide_vals)) if n_valid_landslide else 0.0,
-        "landslide_dice": landslide_dice,
-        "landslide_hausdorff": landslide_haus,
         "compound_pixels": compound_pixels,
         "compound_area_km2": float(compound_pixels * pixel_area_km2),
         "compound_pct": float(100.0 * compound_pixels / n_valid_both) if n_valid_both else 0.0,
@@ -929,7 +917,8 @@ def main() -> None:
         f"**Source Pixel:** {meta['pixel_area_m2']:.0f} m² | **Map Pixel:** {meta['dst_pixel_area_m2']:.0f} m²"
     )
 
-    kpi_cols = st.columns(6)
+    st.warning("Research prototype. Maps may be synthetic. Area summaries do not measure accuracy. Do not use for emergency decisions.")
+    kpi_cols = st.columns(4)
     kpi_cols[0].metric(
         label="Flood Inundation Area",
         value=f"{stats['flood_area_km2']:.2f} km²",
@@ -950,17 +939,6 @@ def main() -> None:
         value=f"F {stats['flood_max_prob']:.2f} | L {stats['landslide_max_prob']:.2f}",
         delta=f"Mean F {stats['flood_mean_prob']:.2f} | L {stats['landslide_mean_prob']:.2f}",
     )
-    kpi_cols[4].metric(
-        label="Flood Dice Score",
-        value=f"{stats['flood_dice']:.3f}",
-        delta=f"Flood Hausdorff: {stats['flood_hausdorff']:.0f} px" if np.isfinite(stats['flood_hausdorff']) else "Hausdorff: N/A",
-    )
-    kpi_cols[5].metric(
-        label="Landslide Dice Score",
-        value=f"{stats['landslide_dice']:.3f}",
-        delta=f"Land. Hausdorff: {stats['landslide_hausdorff']:.0f} px" if np.isfinite(stats['landslide_hausdorff']) else "Hausdorff: N/A",
-    )
-
     folium_map = build_hazard_folium_map(
         flood_wgs84=flood_wgs84,
         landslide_wgs84=landslide_wgs84,

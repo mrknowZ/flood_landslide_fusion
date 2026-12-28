@@ -149,11 +149,8 @@ try:
     if dashboard_path.exists():
         content = dashboard_path.read_text()
         checks = [
-            ("flood_dice KPI", "flood_dice" in content),
-            ("landslide_dice KPI", "landslide_dice" in content),
-            ("flood_hausdorff", "flood_hausdorff" in content),
-            ("landslide_hausdorff", "landslide_hausdorff" in content),
-            ("6 KPI columns", "kpi_cols[4]" in content and "kpi_cols[5]" in content),
+            ("4 descriptive KPIs", "kpi_cols = st.columns(4)" in content),
+            ("no unverified accuracy", "Dice Score" not in content and "Hausdorff:" not in content),
             ("methodology section", "Methodology" in content and "16-Channel" in content),
         ]
         for name, result in checks:

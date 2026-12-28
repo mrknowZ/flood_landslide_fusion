@@ -1,40 +1,31 @@
-# flood_landslide_fusion
+﻿# Flood and landslide mapping in Northern Pakistan
 
-Multi-modal Earth observation deep learning project for all-weather flash flood inundation and rainfall-induced landslide susceptibility mapping in Northern Pakistan (Sentinel-1 SAR + GPM IMERG + SMAP L4 + NASADEM terrain priors).
+This research prototype produces two maps from the same satellite observations. One estimates flood inundation. The other scores terrain for rainfall-related landslides. The pilot focuses on Swat and Kohistan.
 
-## Repository Structure
+**Evidence so far** — local trials used synthetic scenes. The example export named hazard_map_2024.tif is simulated. No real-world accuracy or warning capability has been established.
 
-```text
-flood_landslide_fusion/
-├── configs/
-│   └── config.yaml
-├── src/
-│   ├── __init__.py
-│   ├── data/
-│   │   └── __init__.py
-│   ├── models/
-│   │   └── __init__.py
-│   ├── training/
-│   │   └── __init__.py
-│   ├── evaluation/
-│   │   └── __init__.py
-│   └── inference/
-│       └── __init__.py
-├── app/
-├── .env.example
-├── .gitignore
-├── requirements.txt
-└── README.md
-```
+## Start here
 
-## Setup
+* [Study protocol and end-to-end workflow](EXPERIMENT.md) covers labels, storm and basin splits, training commands, evaluation and release criteria.
+* [Inventory template](configs/inventory_template.csv) and [configuration](configs/config.yaml) define the scene list, time windows and input channels.
+* [Earlier research review](RESEARCH_IMPROVEMENT_PLAN.md) records prior findings. Its test counts and dashboard descriptions are historical. Follow the study protocol for new experiments.
 
-1. Activate the Python virtual environment:
-   ```powershell
-   .\venv\Scripts\Activate.ps1
-   ```
-2. Copy `.env.example` to `.env` and populate your NASA Earthdata credentials:
-   ```powershell
-   Copy-Item .env.example .env
-   ```
-3. Configuration parameters (bounding boxes, `EPSG:32643`, `30m` grid, `224x224` patch size, `112` stride, and 16 input feature channels) live in `configs/config.yaml`.
+The model combines six NASADEM terrain features, five Sentinel-1 radar features and five IMERG rainfall and SMAP soil moisture features. A DINOv2 encoder and convolutional branches feed two segmentation heads. The 30 m grid is the output spacing. Rainfall and soil moisture have coarser source resolution.
+
+## Reproduce a software trial
+
+From the repository root on Windows with Python 3.12:
+
+    python -m venv .venv
+    .\.venv\Scripts\Activate.ps1
+    python -m pip install -r requirements.txt
+    python -m unittest discover -s tests -q
+    python -m src.training.train --synthetic-trial --epochs 2 --checkpoint-dir checkpoints/demo
+    python -m src.inference.predict_map --synthetic-trial --checkpoint checkpoints/demo/best_model.pt --output exports/synthetic_demo.tif
+    python -m streamlit run app/dashboard.py
+
+Keep real credentials outside Git. Set EARTHDATA_USERNAME and EARTHDATA_PASSWORD in your local environment for acquisition. The synthetic trial does not require them. Raw data, checkpoints, exports and logs are excluded from Git.
+
+## First real experiment
+
+Test whether rainfall and soil moisture improve mapping over radar and terrain alone. The three input combinations and split checks are implemented. The next milestone is an independently reviewed scene inventory with dated flood and landslide labels. Additional architecture baselines, partial-label support and a held-out event scorer remain planned work. Do not use the dashboard for emergency decisions.
