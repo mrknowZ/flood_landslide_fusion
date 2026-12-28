@@ -1,0 +1,36 @@
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables & credentials
+.env
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Data, model weights, and generated outputs
+/data/
+checkpoints/
+exports/
+*.tif
+*.tiff
+*.nc
+*.h5
+*.hdf5
+*.pt
+*.pth
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+*.log
+.env.*
+!.env.example
+

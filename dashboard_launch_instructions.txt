@@ -1,0 +1,78 @@
+﻿FLOOD-LANDSLIDE FUSION - DASHBOARD LAUNCH INSTRUCTIONS
+==========================================================
+
+All improvements are integrated into app/dashboard.py. To see them working:
+
+STEP 1: Install required packages (if not already installed)
+-----------------------------------------------------------
+pip install streamlit folium rasterio scipy streamlit-folium
+
+STEP 2: Launch the interactive dashboard
+----------------------------------------
+# Run from the repository root
+streamlit run app/dashboard.py
+
+STEP 3: The dashboard will open at http://localhost:8501
+
+WHAT YOU WILL SEE:
+------------------
+
+1. SIDEBAR CONTROLS:
+   - Data Source: Built-in Swat/Kohistan Demo or Exported GeoTIFF
+   - Flood Probability Threshold (0.05 to 0.95)
+   - Landslide Susceptibility Threshold (0.05 to 0.95)
+   - Overlay Opacity (0.10 to 1.00)
+   - Layer visibility toggles (Flood, Landslide, Compound)
+   - Study & Pilot AOI rectangles
+
+2. KPI SECTION (6 columns - NEW):
+   Column 0: Flood Inundation Area (kmÂ²)
+   Column 1: Landslide Susceptibility Area (kmÂ²)
+   Column 2: Compound Dual-Hazard Overlap (kmÂ²)
+   Column 3: Peak / Mean Probabilities
+   Column 4: Flood Dice Score + Hausdorff distance delta (px)
+   Column 5: Landslide Dice Score + Hausdorff distance delta (px)
+
+3. INTERACTIVE FOLIUM MAP:
+   - Satellite basemap (Esri.WorldImagery, default)
+   - OpenStreetMap
+   - CartoDB dark matter
+   - Flood inundation mask overlay (color: blue gradient)
+   - Landslide susceptibility heatmap (color: orange gradient)
+   - Compound dual-hazard hotspots (color: purple gradient)
+   - Study and pilot AOI bounding boxes
+   - Floating legend with color-coded symbols
+
+4. METHODOLOGY SECTION:
+   - 16-channel multi-modal architecture details
+   - Terrain priors (6 channels from NASADEM)
+   - All-weather SAR (5 channels from Sentinel-1)
+   - Hydrometeorology (5 channels from GPM & SMAP)
+   - Backbone: vit_small_patch14_dinov2.lvd142m (frozen blocks [3, 6, 9, 11])
+   - 11â†’3 spatial adapter + Squeeze-and-Excitation fusion
+   - Dual Flood & Landslide probability heads
+
+5. OPTIONAL: Export metadata JSON
+   - Click "Export Inference Summary Metadata" expander
+
+NEW METRICS FEATURES:
+---------------------
+- Dice coefficient (F1 score): Measures overlap between predicted and target binary masks (0.0 to 1.0)
+- Hausdorff distance: Measures maximum boundary distance in pixels between mask boundaries
+- Both displayed in KPI columns with clear delta indicators
+
+BACKWARD COMPATIBILITY:
+-----------------------
+- All new features use sensible defaults
+- gradient_accumulation_steps defaults to 1 (no behavior change)
+- use_cached_embeddings defaults to False (existing workflow preserved)
+- SAR augmentations appended to existing D4 geometric transforms
+
+SAMPLE SESSION:
+---------------
+1. Launch dashboard
+2. Verify it shows "Built-in Swat / Kohistan Demo" as data source
+3. Adjust thresholds and observe KPI updates in real-time
+4. Toggle map layers on/off
+5. Check that Flood Dice and Landslide Dice scores appear in columns 4 and 5
+6. Observe Hausdorff distance values in px with N/A when masks have no boundary

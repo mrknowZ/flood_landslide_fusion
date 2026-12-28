@@ -1,0 +1,68 @@
+project:
+  name: "Northern_Pakistan_Flood_Landslide_Fusion"
+  version: "1.0.0"
+
+spatial:
+  bbox_wgs84: [71.5, 33.5, 75.5, 36.8]  # [min_lon, min_lat, max_lon, max_lat]
+  pilot_bbox: [72.0, 34.5, 73.0, 35.5]  # Pilot 1x1 degree tile (Swat/Kohistan)
+  target_epsg: "EPSG:32643"
+  resolution_m: 30
+  patch_size: 224  # Divisible by 14 for DINOv2 ViT-S/14
+  stride: 112
+
+temporal:
+  train_periods:
+    - start: "2022-06-01"
+      end: "2022-09-30"  # Historical 2022 Pakistan Super Floods
+    - start: "2023-04-01"
+      end: "2023-08-31"
+  val_periods:
+    - start: "2024-03-01"
+      end: "2024-05-31"  # Spring Western Disturbances 2024
+  test_periods:
+    - start: "2024-06-01"
+      end: "2024-09-01"
+
+features:
+  terrain_channels:
+    - "elevation"
+    - "slope"
+    - "aspect_sin"
+    - "aspect_cos"
+    - "twi"
+    - "hand"
+  sar_channels:
+    - "vv_db"
+    - "vh_db"
+    - "vv_vh_ratio"
+    - "delta_vv"
+    - "delta_vh"
+  hydro_channels:
+    - "gpm_1d_api"
+    - "gpm_3d_api"
+    - "gpm_7d_api"
+    - "smap_surface_sm"
+    - "smap_rootzone_sm"
+
+model:
+  in_channels_terrain: 6
+  in_channels_sar: 5
+  in_channels_hydro: 5
+  encoder_name: "vit_small_patch14_dinov2.lvd142m"
+  vit_patch_size: 14
+  decoder_channels: [256, 128, 64, 32, 16]
+  num_classes: 2  # Dual head: Head 0 = Flood, Head 1 = Landslide
+
+training:
+  batch_size: 8
+  num_workers: 4
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  epochs: 50
+  mixed_precision: true
+  checkpoint_dir: "./checkpoints"
+
+output:
+  raw_dir: "./data/raw"
+  raster_dir: "./data/processed"
+  export_dir: "./exports"
