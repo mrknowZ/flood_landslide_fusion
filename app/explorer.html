@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swat Valley · Flood &amp; landslide observatory</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132e36;background:#f2f5f4;font:15px/1.5 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#0f2c35;color:white}main,header>div,footer{width:min(1280px,93%);margin:auto}header>div,.row,nav,.tag,.legend,.chooser{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header>div,.row{justify-content:space-between}
+header>div{min-height:66px;padding:10px 0}nav{gap:6px}header b{font-size:19px;letter-spacing:-.5px}.tag{gap:10px}.logo{width:40px;color:#57e1ce}
+button,select{font:inherit;color:inherit;cursor:pointer;border-radius:7px;border:1px solid #cad6d7;background:white;padding:8px 13px;font-weight:600;font-size:14px}nav button{color:#d1dfdf;background:transparent;border:0}nav button[aria-pressed=true],nav button:hover{background:#244c54;color:white}
+a{color:#126760;text-underline-offset:3px}small,.muted,footer{color:#536a72;font-size:13px}header small{color:#b9d4d5}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.3vw,44px);letter-spacing:-.045em;line-height:1.15}h2{font-size:20px;letter-spacing:-.55px}h3{font-size:16px}
+.intro{margin:29px 0 22px}.intro p{margin-top:6px;color:#4b626b}.label{font-size:11px;color:#126d66;letter-spacing:.14em;font-weight:700;text-transform:uppercase;margin-bottom:6px}
+.pill{border:1px solid #cbd8d8;border-radius:20px;background:#fff;padding:6px 13px;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(320px,1fr);gap:20px}
+.card{background:white;border:1px solid #d6e0df;border-radius:14px;overflow:hidden;box-shadow:0 3px 7px #12343a05}.pad{padding:21px}
+.map{position:relative;aspect-ratio:768/448;background:#112938;--split:48%;overflow:hidden}
+.map img{position:absolute;display:block;width:100%;height:100%}#ref{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#divider{position:absolute;height:100%;width:2px;background:#fff;left:var(--split);box-shadow:0 0 8px #152a37}
+#divider:before{content:"‹  ›";display:grid;place-content:center;position:absolute;top:50%;width:36px;height:36px;transform:translate(-50%,-50%);font-size:22px;white-space:pre;font-weight:600;border-radius:100%;background:white;color:#193845}
+#swipe{position:absolute;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}.map:focus-within{outline:3px solid #f8b445;outline-offset:-3px}
+.maplabel,.scale{position:absolute;top:15px;left:16px;color:white;background:#0b212be8;font-size:12px;padding:6px 10px;border-radius:5px}
+#predlabel{left:auto;right:16px}.dot{display:inline-block;background:#2af0dc;width:9px;height:9px;border-radius:50%;margin-right:6px}.orange{background:#ffa843}
+.scale{bottom:14px;top:auto;padding:3px 0;background:none;border-bottom:2px solid;width:8.68%;text-shadow:0 0 4px black;white-space:nowrap}
+.north{color:white;position:absolute;bottom:14px;right:16px;font-size:12px;text-align:center}.legend{padding:13px 16px;justify-content:space-between;font-size:12px;color:#485e66;gap:8px}
+.ramp{display:inline-block;width:66px;height:9px;border-radius:2px;vertical-align:middle;margin:0 6px;background:linear-gradient(90deg,#344f59,#ffa843)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:#fafcfb;border-top:1px solid #e0e7e6;padding:16px;gap:14px}
+.stats b{display:block;font-size:24px;letter-spacing:-.8px}.stats small{display:block}
+.chooser{margin:14px 0;gap:5px}.chooser button{padding:8px 10px;font-size:13px;flex:auto}button[aria-pressed=true]:not(nav button){background:#0a6863;border-color:#0a6863;color:white}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}th,td{padding:9px 6px;border-bottom:1px solid #e6eceb}th:first-child,td:first-child{text-align:left}th{font-weight:600;font-size:12px;color:#526970}.picked{background:#e4f5f1;color:#075950}.mean{font-weight:700}
+.note{background:#f0f6f5;padding:13px 15px;border-radius:8px;font-size:14px;margin-top:15px}.note p{margin-top:5px}
+details{margin-top:14px;font-size:13px}summary{cursor:pointer;color:#126760;font-weight:600}details p{margin:7px 0}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}.tiles img{display:block;width:100%;margin:12px 0;border-radius:7px}
+.tiles .pad{padding:15px}.tiles b{font-size:18px}.tiles small{display:block}.rain{background:linear-gradient(90deg,#eef4d6,#63cebe 30%,#137b9c 60%,#14325f);width:120px}
+footer{border-top:1px solid #cddbd9;padding:16px 0 24px;margin-top:24px}.scroll{overflow-x:auto}.scroll table{text-align:left;min-width:680px}.scroll td{vertical-align:top;padding:12px}.scroll th{padding:12px}
+#sites td:nth-child(2){min-width:136px}.copy{max-width:80ch}.copy p{margin:10px 0}.copy h2{margin-top:16px}
+:focus-visible{outline:3px solid #cf741d;outline-offset:3px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}header small{display:none}}
+@media(max-width:600px){header>div{gap:8px}nav{width:100%;justify-content:space-between}nav button{font-size:12px;padding:8px 5px}.intro{margin:18px 0}.intro .pill{font-size:12px;padding:3px 10px}.pad{padding:14px}.maplabel{font-size:10px;left:7px;top:8px;padding:4px 6px}#predlabel{right:7px}.stats{gap:8px;padding:12px}.stats b{font-size:18px}.stats small{font-size:11px}.legend{font-size:11px}.tiles .pad{padding:9px}.tiles b{font-size:14px}.tiles{gap:8px}.tiles small{font-size:11px}#divider:before{width:26px;height:26px;font-size:16px}.chooser button{font-size:12px;padding:7px}}
+.field{display:grid;grid-template-columns:minmax(255px,1fr) 2.4fr;gap:18px;align-items:start}
+#terrain{position:relative;aspect-ratio:600/960;background-size:cover;background-color:#193845;border-radius:12px;overflow:hidden}
+.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;width:28px;height:28px;padding:0;color:#18343d;background:#fab95a;box-shadow:0 1px 5px #0f2638}
+#sites td{font-size:14px}#sites small{display:block}
+@media(max-width:900px){.field{display:block}#terrain{max-width:330px;margin:auto auto 14px}.scroll table{min-width:0}.scroll thead{display:none}.scroll tr{display:block;border-bottom:1px solid #b9d2cf;padding:10px 0}.scroll td{display:block;border:0;padding:2px}.scroll td:first-child{font-weight:bold}}
+</style></head>
+<body>
+<header><div><div class="tag"><svg class="logo" viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 23 16 4 23 15 30 7 42 23M9 14 15 17 20 11M2 27Q11 22 22 27T42 27M2 33Q11 28 22 33T42 33"/></svg><b>Swat Observatory</b></div>
+<nav aria-label="Sections"><button data-tab="flood">Flood map</button><button data-tab="rain">Rainfall</button><button data-tab="land">Landslides</button><button data-tab="about">Sources</button></nav><small>Research preview</small></div></header>
+<main>
+<section id="flood"><div class="row intro"><div><div class="label">Mingora reach &nbsp; / &nbsp; Swat Valley, Pakistan</div>
+<h1>Flood extent comparison</h1><p>Drag the divider to compare the satellite interpretation with model scores.</p></div><span class="pill">20 August 2025 &nbsp; · &nbsp; 30 m grid</span></div>
+<div class="layout"><div class="card"><div class="map" id="map">
+<img id="pred" alt="Model ranking on held-out pixels"><img id="ref" alt="UNOSAT mapped flood on shaded relief">
+<div id="divider"></div><div class="maplabel"><i class="dot"></i>UNOSAT</div><div class="maplabel" id="predlabel"></div>
+<div class="scale">2 km</div><div class="north">▲<br>N</div><input type="range" id="swipe" value="48" aria-label="Percentage showing the UNOSAT reference">
+</div><div class="legend"><span><i class="dot"></i>Mapped flood</span><span>Low <i class="ramp"></i> High score</span><span>Dark edges · outside coverage</span></div>
+<div class="stats"><div><small>Area analyzed</small><b id="area"></b></div><div><small>Mapped flood</small><b id="extent"></b></div><div><small>Potentially exposed buildings</small><b id="buildings"></b></div></div></div>
+<aside class="card pad"><div class="label">Model evaluation</div><h2>Average precision</h2>
+<div class="chooser" id="chooser"></div><p class="muted">Select a model to change the map. Higher values mean better ranking of pixels UNOSAT marked as flooded.</p>
+<table id="scores"><thead><tr><th>Section</th><th>U-Net</th><th>Dilated CNN</th><th>Forest</th></tr></thead><tbody></tbody></table>
+<div class="note" aria-live="polite" id="insight"></div><details><summary>How to read these results</summary><p>Each model learned from two sections and was tested on the third. A 1.5 km gap separates training and test pixels. The mean gives each section equal weight. Scores are uncalibrated. Average precision is not the percentage of pixels classified correctly.</p></details></aside>
+</div></section>
+<section id="rain" hidden><div class="intro"><div class="label">Four observation windows &nbsp; / &nbsp; NASA IMERG</div><h1>Rainfall before the radar pass</h1>
+<p>Each square covers 13.44 km on a side. Blocks reflect the coarse rainfall grid. Dates identify satellite passes, which may be days after a reported flood.</p></div>
+<div class="card pad"><div class="row"><label>Radar pass &nbsp;<select id="date"></select></label><span>0 <i class="ramp rain"></i> 100+ mm</span></div>
+<p class="note" id="eventnote" aria-live="polite"></p><div id="tiles" class="tiles"></div>
+<p class="muted">Ranges show the preceding 24 hours of rainfall. Coverage is the share of pixels with all 16 model inputs available. Madyan and Bahrain overlap. These windows do not measure flood extent.</p></div></section>
+<section id="land" hidden><div class="intro"><div class="label">Field evidence &nbsp; / &nbsp; Swat Valley</div><h1>Roadside slope observations</h1><p>Locations recorded on 6–10 April 2018 in a JICA field survey. Each row describes a site, not the boundary of a 2025 landslide.</p></div>
+<div class="field"><div id="terrain" aria-label="Shaded elevation with historic survey sites"><span class="maplabel">NASA elevation · North up</span></div><div class="card pad"><h2>Survey locations</h2><p class="muted">Select a numbered point to locate its survey record. Positions are approximate. Failure dates are unknown.</p><div class="scroll"><table id="sites"><thead><tr><th>Location</th><th>Survey point</th><th>Hazard</th><th>Evidence and limits</th></tr></thead><tbody></tbody></table></div>
+<div class="note"><b>2025 incident reports</b><p>PDMA recorded slope failures at <a href="https://rms.pdma.gov.pk/ViewDSR.aspx?DSRID=7312">Pir Phatay on 27 June</a> and <a href="https://rms.pdma.gov.pk/ViewDSR.aspx?DSRID=7399">Aseerat on 6 August</a>. The reports give place names without surveyed scar boundaries. No landslide model was evaluated against these points.</p></div></div></div></section>
+<section id="about" hidden><div class="intro"><div class="label">Methods &amp; provenance</div><h1>What the maps measure</h1></div>
+<div class="card pad copy"><h2>Flood reference</h2><p><a href="https://unosat.org/products/4177">UNOSAT product 4177</a> uses Sentinel-2 imagery. Its 20 August 2025 flood, analysis and building layers are preliminary. The analysis polygon defines the area evaluated. A building record indicates possible exposure, not confirmed damage.</p>
+<h2>Model inputs</h2><p>Sentinel-1 radar, NASADEM terrain, IMERG rainfall and SMAP soil moisture supply 16 inputs. The radar passed about 4 hours and 39 minutes after the reported optical observation. Water could have moved in that interval. The map covers one event, with no independent storm test.</p>
+<h2>Evaluation area</h2><p>Each map shows three adjacent prediction strips. Boundaries between strips can reflect different model fits. Cyan marks reference flood pixels. Orange marks stronger model scores. The darkened margin was excluded. Terrain shading is derived from elevation and is shown for orientation.</p>
+<h2>Additional events</h2><p>Read the accounts of <a href="https://www.dawn.com/news/1706887">August 2022</a>, <a href="https://www.dawn.com/news/amp/1748579">April 2023</a> and <a href="https://ndma.gov.pk/public/storage/sitreps/June2025/POmrubURNXLaCzPb9NDt.pdf">June 2025</a>. None provides pixel-level validation for the model comparison.</p>
+<button id="download">Download model scores · CSV</button></div></section>
+</main><footer>Swat Valley &nbsp; / &nbsp; Research only &nbsp; · &nbsp; Satellite agreement for 20 August 2025. No field validation or emergency advice.</footer>
+<script>
+const study=__STUDY__;
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('nav button')];
+function show(name){tabs.forEach(b=>{const on=b.dataset.tab===name; b.setAttribute('aria-pressed',on); $(b.dataset.tab).hidden=!on})}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.tab));show('flood');
+$('ref').src=study.reference;
+$('area').textContent=study.stats.analysis_km2.toFixed(1)+' km²';
+$('extent').textContent=study.stats.flood_km2.toFixed(2)+' km²';
+$('buildings').textContent=study.stats.exposed_building_points.toLocaleString('en-US');
+$('swipe').oninput=e=>{$('map').style.setProperty('--split',e.target.value+'%');$('ref').style.opacity=e.target.value==0?0:1};
+const keys=Object.keys(study.models);
+const insights={unet:'U-Net leads in the west and central sections. In the east it scored close to the mapped flood share of 0.0046.',dilated_cnn:'The dilated CNN had the lowest mean. Its eastern score was close to the mapped flood share of 0.0046.',full:'The random forest has the highest mean. Its advantage in the east offsets lower scores in the west and center.'};
+function select(k){
+ const m=study.models[k]; $('pred').src=m.image;
+ $('predlabel').innerHTML='<i class="dot orange"></i>'+m.name;
+ [...$('chooser').children].forEach((b,i)=>b.setAttribute('aria-pressed',keys[i]===k));
+ [...$('scores').rows].forEach(row=>[...row.cells].forEach((cell,i)=>cell.classList.toggle('picked',keys[i-1]===k)));
+ $('insight').innerHTML='<b>'+m.name+' · '+m.mean.toFixed(4)+' mean AP</b><p>'+insights[k]+'</p>';
+}
+keys.forEach(k=>{let b=document.createElement('button');b.textContent=study.models[k].name;b.onclick=()=>select(k);$('chooser').append(b)});
+const csv=['Section,'+keys.map(k=>study.models[k].name).join(',')];
+for(const region of ['west','central','east','mean']){
+ const row=$('scores').tBodies[0].insertRow();row.className=region;
+ row.insertCell().textContent=region[0].toUpperCase()+region.slice(1);
+ let vals=keys.map(k=>region==='mean'?study.models[k].mean:study.models[k].folds[region]);
+ vals.forEach(v=>row.insertCell().textContent=v.toFixed(4));csv.push([region,...vals].join(','));
+}
+select('unet');
+$('download').onclick=()=>{const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv.join('\n'));a.download='swat-average-precision.csv';a.click()};
+for(const d of Object.keys(study.events))$('date').add(new Option(new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}),d));
+$('date').onchange=()=>{
+ let event=study.events[$('date').value];$('eventnote').textContent=event.note;$('tiles').replaceChildren();
+ for(const [name,x] of Object.entries(event.sites)){
+ let card=document.createElement('div');card.className='card pad';
+ card.innerHTML='<h3>'+name[0].toUpperCase()+name.slice(1)+'</h3><img alt="Rainfall in '+name+'" src="'+x.image+'"><b>'+x.low.toFixed(1)+'–'+x.high.toFixed(1)+' mm</b><small>'+(x.coverage*100).toFixed(1)+'% input coverage</small>';
+ $('tiles').append(card);
+ }};
+$('date').value='2025-08-15';$('date').onchange();
+$('terrain').style.backgroundImage='url('+study.terrain+')';
+for(const [i,site] of study.sites.entries()){
+ const row=$('sites').tBodies[0].insertRow();
+ const pin=document.createElement('button');pin.className='pin';pin.textContent=i+1;pin.title=site.location;
+ pin.style.left=site.x+'%';pin.style.top=site.y+'%';$('terrain').append(pin);
+ pin.onclick=()=>{document.querySelectorAll('#sites tr').forEach(r=>r.classList.toggle('picked',r===row));row.scrollIntoView({block:'nearest'})};
+ row.insertCell().textContent=(i+1)+'. '+site.location;
+ row.insertCell().textContent=Number(site.latitude).toFixed(5)+', '+Number(site.longitude).toFixed(5);
+ row.insertCell().textContent=site.hazard;
+ const cell=row.insertCell();cell.textContent=site.observation+' ';
+ const dt=document.createElement('small');dt.textContent='Inspected '+site.survey_date;cell.append(dt);
+ const a=document.createElement('a');a.href=site.field_sheet_url;a.textContent='Field source';cell.append(a);
+}
+</script></html>

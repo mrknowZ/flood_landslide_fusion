@@ -16,10 +16,10 @@ ROOT = Path("exports/swat2025")
 DATES = ("2025-08-20", "2025-08-15")
 
 
-def prepare(job):
+def prepare(job, root=ROOT):
     day, site = job
     grid = UNOSAT_GRID if site == "full" else GRIDS[site]
-    folder = ROOT / day / site
+    folder = root / day / site
     raw, metadata = folder / "raw.tif", folder / "sources.json"
     if raw.exists() and metadata.exists():
         info = json.loads(metadata.read_text())

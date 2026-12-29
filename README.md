@@ -1,8 +1,25 @@
 # Flood and landslide mapping in Northern Pakistan
 
-This research prototype produces two maps from the same satellite observations. One estimates flood inundation. The other scores terrain for rainfall-related landslides. The [selected study area](SITE_SELECTION.md) is the Swat River corridor from Mingora to Bahrain, including tributary settlements. Muzaffarabad is a candidate for external validation.
+**[Swat Observatory dashboard](docs/index.html)** · [Deep learning results](DEEP.md) · [Field survey evidence](LANDSLIDES.md)
 
-**[August 2025 Swat study](SWAT2025.md)** — nine real feature stacks and a spatially blocked flood experiment using UNOSAT satellite reference polygons are complete. The dual-head network and hazard_map_2024.tif remain synthetic demonstrations. No field-validated accuracy or warning capability has been established.
+Download docs/index.html from the private repository and open it in a browser. The dashboard works offline without a server or credentials. It displays the 20 August 2025 flood comparison, rainfall across six dates, and five historical road survey sites. Source links require an internet connection.
+
+![Swat Observatory flood comparison](docs/preview.png)
+
+The [selected study area](SITE_SELECTION.md) covers the Swat Valley in Pakistan. UNOSAT satellite interpretation covers the Mingora reach. The random forest had the highest mean average precision (0.0864), followed by compact U-Net (0.0841) and dilated CNN (0.0459). All three were evaluated on withheld sections of one event. Flood accuracy on other storms and landslide predictions remain unverified.
+
+The separate dual-head Streamlit demo and hazard_map_2024.tif use synthetic data. Do not use these research outputs for emergency decisions.
+
+## Rebuild the real-data dashboard
+
+Follow [the August 2025 setup](SWAT2025.md) to obtain the four town windows, complete flood reference and random forest results. Then run the following from the repository root in the same environment.
+
+    python -m src.data.swat_events --project YOUR_PROJECT_ID
+    python -m src.data.road_terrain --project YOUR_PROJECT_ID
+    python -m src.training.swat_deep
+    python -m app.build_explorer
+
+The build checks the model grids, nodata coverage and average precision from the predicted rasters before writing docs/index.html. The six model checkpoints and raw inputs remain local. See [the results JSON](references/swat_deep_results.json), [additional flood events](FLOOD_EVENTS.md), [satellite acquisition manifest](references/swat_passes.csv), [verified JICA sites](references/swat_landslides.csv) and [remaining event-label gaps](EVENT_LABELS.md). The April 2024 window records rain and road disruption. It is excluded from the confirmed flood inventory.
 
 ## Start here
 

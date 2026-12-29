@@ -18,3 +18,4 @@ pyyaml>=6.0.1
 tqdm>=4.66.0
 earthengine-api>=1.7.57
 requests>=2.31.0
+Pillow>=10.0
