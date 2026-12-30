@@ -1,5 +1,11 @@
 # Flood and landslide mapping in Northern Pakistan
 
+**[Flood paper draft](paper/Swat-flood-study.pdf)** · [Reproduce the experiments](paper/README.md) · [Cross-date scores](paper/transfer.csv)
+
+The paper adds a second UNOSAT assessment, paired satellite observations and multi-seed comparisons. On withheld August sections the combined CNN ensemble reached 0.2425 mean average precision. In both cross-date tests the local-context CNN outperformed the combined CNN. The July optical and radar observations are over two days apart. These exploratory results measure satellite agreement in one valley.
+
+## Earlier six-model dashboard
+
 **[Swat Observatory dashboard](docs/index.html)** · [Deep learning results](DEEP.md) · [Field survey evidence](LANDSLIDES.md)
 
 Download docs/index.html from the private repository and open it in a browser. The dashboard works offline without a server or credentials. It displays the 20 August 2025 flood comparison, rainfall across six dates, five historical road survey sites and [three 2025 landslide reports](FIELD.md) with before-and-after Sentinel-2 imagery. The [source audit](SCAR_SOURCES.md) found no dated, surveyed scar geometry suitable for supervised landslide training. Source links require an internet connection.

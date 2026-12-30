@@ -1,0 +1,58 @@
+{
+  "product": "https://unosat.org/products/4143",
+  "url": "https://unosat.org/static/unosat_filesystem/4143/FL20250630PAK_gdb.zip",
+  "sha256": "da93738111ada3442d61a38e831738965fe49c21efc73c81bd91bac6ff63d2dc",
+  "layers": {
+    "analysis": "S2_20250701_AnalysisExtent_Swat",
+    "flood": "S2_20250701_FloodExtent_Swat"
+  },
+  "sensor": "Sentinel-2",
+  "observed": "2025-07-01T05:56:00Z",
+  "reference_water_date": "2025-06-01",
+  "published": "2025-07-03",
+  "analysis_km2": 878.0718079930664,
+  "flood_km2": 39.48894378858325,
+  "flood_outside_analysis_km2": 0.00025635007471328647,
+  "classes": {
+    "0": "no mapped flood within coverage",
+    "1": "mapped flood",
+    "255": "outside coverage"
+  },
+  "windows": {
+    "mingora": {
+      "analysis_km2": 155.38069389657335,
+      "flood_km2": 6.007999995833831,
+      "pixels": {
+        "0": 165954,
+        "1": 6689,
+        "255": 28061
+      }
+    },
+    "khwazakhela": {
+      "analysis_km2": 92.47999806522739,
+      "flood_km2": 1.7207846372911104,
+      "pixels": {
+        "0": 100834,
+        "1": 1920,
+        "255": 97950
+      }
+    },
+    "madyan": {
+      "analysis_km2": 0.0,
+      "flood_km2": 0.0
+    },
+    "bahrain": {
+      "analysis_km2": 0.0,
+      "flood_km2": 0.0
+    },
+    "full": {
+      "analysis_km2": 127.65487408465891,
+      "flood_km2": 5.152799986431622,
+      "pixels": {
+        "0": 136132,
+        "1": 5708,
+        "255": 202224
+      }
+    }
+  }
+}

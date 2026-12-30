@@ -1,0 +1,263 @@
+{
+  "date": "2025-08-20",
+  "reference": "UNOSAT 4177 satellite interpretation",
+  "seeds": [
+    42,
+    142,
+    242
+  ],
+  "gap_m": 1500,
+  "patch": 48,
+  "epochs": 8,
+  "batch": 8,
+  "steps_per_epoch": 24,
+  "channels": {
+    "raw": [
+      "elevation",
+      "slope",
+      "aspect_sin",
+      "aspect_cos",
+      "twi",
+      "hand",
+      "vv_db",
+      "vh_db",
+      "vv_vh_ratio",
+      "delta_vv",
+      "delta_vh",
+      "gpm_1d_api",
+      "gpm_3d_api",
+      "gpm_7d_api",
+      "smap_surface_sm",
+      "smap_rootzone_sm"
+    ],
+    "context": [
+      "elevation",
+      "slope",
+      "aspect_sin",
+      "aspect_cos",
+      "twi",
+      "hand",
+      "vv_db",
+      "vh_db",
+      "vv_vh_ratio",
+      "delta_vv",
+      "delta_vh",
+      "gpm_1d_api",
+      "gpm_3d_api",
+      "gpm_7d_api",
+      "smap_surface_sm",
+      "smap_rootzone_sm",
+      "local_relief_510m",
+      "local_relief_1470m",
+      "local_relief_2910m",
+      "vv_median3",
+      "vv_mean13",
+      "vv_std13",
+      "vh_median3",
+      "vh_mean13",
+      "vh_std13"
+    ],
+    "water": [
+      "elevation",
+      "slope",
+      "aspect_sin",
+      "aspect_cos",
+      "twi",
+      "hand",
+      "vv_db",
+      "vh_db",
+      "vv_vh_ratio",
+      "delta_vv",
+      "delta_vh",
+      "gpm_1d_api",
+      "gpm_3d_api",
+      "gpm_7d_api",
+      "smap_surface_sm",
+      "smap_rootzone_sm",
+      "occurrence",
+      "distance_1pct",
+      "distance_10pct",
+      "distance_50pct",
+      "distance_90pct",
+      "occurrence_mean9",
+      "occurrence_mean33",
+      "occurrence_mean99"
+    ],
+    "both": [
+      "elevation",
+      "slope",
+      "aspect_sin",
+      "aspect_cos",
+      "twi",
+      "hand",
+      "vv_db",
+      "vh_db",
+      "vv_vh_ratio",
+      "delta_vv",
+      "delta_vh",
+      "gpm_1d_api",
+      "gpm_3d_api",
+      "gpm_7d_api",
+      "smap_surface_sm",
+      "smap_rootzone_sm",
+      "local_relief_510m",
+      "local_relief_1470m",
+      "local_relief_2910m",
+      "vv_median3",
+      "vv_mean13",
+      "vv_std13",
+      "vh_median3",
+      "vh_mean13",
+      "vh_std13",
+      "occurrence",
+      "distance_1pct",
+      "distance_10pct",
+      "distance_50pct",
+      "distance_90pct",
+      "occurrence_mean9",
+      "occurrence_mean33",
+      "occurrence_mean99"
+    ]
+  },
+  "folds": {
+    "west": {
+      "training": 169455,
+      "tested": 87690,
+      "positive": 1896,
+      "prevalence": 0.021621621621621623,
+      "positive_weight": 11.386461411235059
+    },
+    "central": {
+      "training": 136275,
+      "tested": 101120,
+      "positive": 1750,
+      "prevalence": 0.017306170886075948,
+      "positive_weight": 8.818825108855377
+    },
+    "east": {
+      "training": 169060,
+      "tested": 88085,
+      "positive": 409,
+      "prevalence": 0.004643242322756428,
+      "positive_weight": 6.936626886496324
+    }
+  },
+  "runs": {
+    "raw": {
+      "42": {
+        "average_precision": {
+          "west": 0.10343778932318512,
+          "central": 0.15017778593168077,
+          "east": 0.06662426101361772
+        },
+        "mean_ap": 0.10674661208949454,
+        "raster": "exports/ablation/raw_42.tif"
+      },
+      "142": {
+        "average_precision": {
+          "west": 0.07898067156076402,
+          "central": 0.11749494199760958,
+          "east": 0.04779409446873198
+        },
+        "mean_ap": 0.0814232360090352,
+        "raster": "exports/ablation/raw_142.tif"
+      },
+      "242": {
+        "average_precision": {
+          "west": 0.08069170548297,
+          "central": 0.10124859120313519,
+          "east": 0.06922401759869103
+        },
+        "mean_ap": 0.08372143809493206,
+        "raster": "exports/ablation/raw_242.tif"
+      }
+    },
+    "context": {
+      "42": {
+        "average_precision": {
+          "west": 0.08191837058668516,
+          "central": 0.32486273631637996,
+          "east": 0.03886421488595462
+        },
+        "mean_ap": 0.1485484405963399,
+        "raster": "exports/ablation/context_42.tif"
+      },
+      "142": {
+        "average_precision": {
+          "west": 0.13430112574521708,
+          "central": 0.2927002732900797,
+          "east": 0.02841439658934648
+        },
+        "mean_ap": 0.1518052652082144,
+        "raster": "exports/ablation/context_142.tif"
+      },
+      "242": {
+        "average_precision": {
+          "west": 0.13152111202279576,
+          "central": 0.30952158276693537,
+          "east": 0.0776438582955314
+        },
+        "mean_ap": 0.17289551769508751,
+        "raster": "exports/ablation/context_242.tif"
+      }
+    },
+    "water": {
+      "42": {
+        "average_precision": {
+          "west": 0.08247460442542898,
+          "central": 0.24503586830100474,
+          "east": 0.04732282186652625
+        },
+        "mean_ap": 0.12494443153098667,
+        "raster": "exports/ablation/water_42.tif"
+      },
+      "142": {
+        "average_precision": {
+          "west": 0.10005800743243683,
+          "central": 0.1416856613207094,
+          "east": 0.0500800202913433
+        },
+        "mean_ap": 0.09727456301482984,
+        "raster": "exports/ablation/water_142.tif"
+      },
+      "242": {
+        "average_precision": {
+          "west": 0.08714260060784956,
+          "central": 0.17154214380939664,
+          "east": 0.08012453330921944
+        },
+        "mean_ap": 0.11293642590882187,
+        "raster": "exports/ablation/water_242.tif"
+      }
+    },
+    "both": {
+      "42": {
+        "average_precision": {
+          "west": 0.09681057246482261,
+          "central": 0.37197791990310397,
+          "east": 0.09198324063320898
+        },
+        "mean_ap": 0.18692391100037853,
+        "raster": "exports/ablation/both_42.tif"
+      },
+      "142": {
+        "average_precision": {
+          "west": 0.21422130541944298,
+          "central": 0.4352934600849748,
+          "east": 0.07588779156768438
+        },
+        "mean_ap": 0.24180085235736737,
+        "raster": "exports/ablation/both_142.tif"
+      },
+      "242": {
+        "average_precision": {
+          "west": 0.20080983018930146,
+          "central": 0.38185433124130386,
+          "east": 0.09132010044781526
+        },
+        "mean_ap": 0.22466142062614017,
+        "raster": "exports/ablation/both_242.tif"
+      }
+    }
+  }
+}

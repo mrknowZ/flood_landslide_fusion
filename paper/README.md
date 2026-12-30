@@ -1,0 +1,40 @@
+# Swat flood study
+
+[Read the five-page paper](Swat-flood-study.pdf) or edit [the HTML source](manuscript.html). Open the HTML alongside its figures and print on A4 with CSS page size, background graphics enabled and browser headers off. This is a research draft. No journal submission has been made.
+
+## Evidence and replication
+
+The two assessments are [UNOSAT 4143](june.md) and [UNOSAT 4177](../UNOSAT.md). See the [July geodatabase digest](../references/july_reference.json), [supplementary radar scene IDs, weather timestamps and raw digests](../references/paper_passes.json), [additional storm reports](events.md) and [runtime versions](versions.json). The reference grid is the same for both dates. Each product has its own observed area. The June 29 acquisition has incomplete radar coverage. The 2016 window had no matching earlier dual-polarization pass at a 12-day lag in our search. The 2020 Madyan and 2021 Mingora stacks are complete but lack verified pixel labels. Historical water through 2021 must be replaced by a pre-event version for future tests on those years.
+
+From the repository root use Python 3.12 and authenticate with your Earth Engine project. Download the [July geodatabase](https://unosat.org/static/unosat_filesystem/4143/FL20250630PAK_gdb.zip) unchanged to `exports/june/FL20250630PAK_gdb.zip`. Verify its SHA-256 against the July digest above. The archive size for this run was 14,692,956 bytes. The following commands regenerate the comparisons and figures. Retraining results may vary with platform.
+
+    python -m pip install -r requirements.txt
+    python -m src.data.check_earth_engine --project YOUR_PROJECT_ID --authenticate --start 2025-08-15 --end 2025-08-20
+    python -m src.data.swat2025 --project YOUR_PROJECT_ID
+    python -m src.data.unosat_swat
+    python -m src.data.june_reference
+    python -m src.data.paper_passes --project YOUR_PROJECT_ID
+    python -m src.training.swat_proxy
+    python -m src.training.swat_deep
+    python -m src.training.swat_history --project YOUR_PROJECT_ID
+    python -m src.training.swat_ablation
+    python -m src.training.swat_boost
+    python -m src.training.swat_paper
+    python -m src.training.swat_blocks
+    python -m src.training.swat_transfer
+    python -m src.training.swat_figures
+    python -m unittest discover -s tests -q
+
+The spatial experiment fits 36 CNNs and 12 boosted-tree models. The temporal experiment fits 24 CNNs and eight boosted-tree models. The August-trained models score both July-related passes without refitting. Each acquisition uses a 12-day radar pair. All comparisons use project inputs and satellite interpretations. Local raw data and large rasters are excluded from Git.
+
+## Reading the outputs
+
+* [Individual runs](ablation.md) give equal weight to seeds and strips. [Spatial summary](summary.csv) first averages CNN prediction scores across seeds for rows without seed suffixes, then averages metrics across strips. These operations give different AP values. The August context ensemble improved on the original inputs, and the combined ensemble led within August.
+* [Spatial metrics](spatial.csv) and [temporal metrics](transfer.csv) report counts, AP, precision, recall, F1 and intersection over union. AP uses the entire ranking. Confusion counts use the budget column. Budget 0.02 is an illustrative 2% review capacity. Scores are uncalibrated. The source_flood control ranks previously mapped flood cells above all other cells. Tied scores break in raster order for budget measures, so prefer AP for this binary control.
+* In transfer.csv the test_radar field identifies the pass, not the optical date. Both June 29 and July 3 use the July 1 reference. July 3 rows ending in _common use exactly the June 29 valid subset. [Common-footprint results](common.csv) instead intersect the July and August reference footprints. These are sensitivity tests, not additional events.
+* [Block resampling](block_sensitivity.csv) uses paired fixed predictions, samples occupied square blocks within each strip with replacement, and drops draws missing positives in any strip. Neither spatial intervals nor seed SD quantify storm-to-storm uncertainty.
+* [Figure 1](comparison.svg) and the [July](errors_2025-07-03.png) and [August](errors_2025-08-20.png) maps use the ensemble rows. Green identifies selected mapped flood, blue selection outside mapped flood, orange missed flood and white excluded coverage.
+
+## Before submission
+
+Confirm the author list, contributions, funding, conflicts, source terms, any journal AI disclosure and a durable data/code access statement. For broader claims reserve additional storms and a separate basin before further tuning. The current result is an exploratory two-date case study. Report the temporal reversal even if later designs improve.

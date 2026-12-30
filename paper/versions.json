@@ -1,0 +1,14 @@
+{
+  "python": "3.12.10",
+  "packages": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "rasterio": "1.5.2",
+    "geopandas": "1.2.0",
+    "earthengine-api": "1.7.57",
+    "torch": "2.15.0",
+    "Pillow": "13.0.0",
+    "threadpoolctl": "3.8.0"
+  }
+}

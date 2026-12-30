@@ -1,0 +1,222 @@
+{
+  "2020-08-29/madyan": {
+    "bands": [
+      "elevation",
+      "pre_vv",
+      "pre_vh",
+      "event_vv",
+      "event_vh",
+      "rain1",
+      "rain3",
+      "rain7",
+      "surface",
+      "root"
+    ],
+    "dem": "NASA/NASADEM_HGT/001",
+    "direction": "ASCENDING",
+    "event": "S1A_IW_GRDH_1SDV_20200829T130515_20200829T130540_034122_03F672_4ADC",
+    "event_utc": "2020-08-29T13:05:15",
+    "grid": {
+      "affineTransform": {
+        "scaleX": 30,
+        "scaleY": -30,
+        "translateX": 269160,
+        "translateY": 3898050
+      },
+      "crsCode": "EPSG:32643",
+      "dimensions": {
+        "height": 448,
+        "width": 448
+      }
+    },
+    "imerg": "NASA/GPM_L3/IMERG_V07",
+    "orbit": 100,
+    "pre": "S1A_IW_GRDH_1SDV_20200817T130515_20200817T130540_033947_03F044_E82C",
+    "rain_1d_count": 48,
+    "rain_3d_count": 144,
+    "rain_7d_count": 336,
+    "rain_end_exclusive_utc": "2020-08-29T13:00:00",
+    "smap": "20200829_1030",
+    "smap_collection": "NASA/SMAP/SPL4SMGP/008",
+    "smap_midpoint_utc": "2020-08-29T10:30:00",
+    "valid_pixels": [
+      200704,
+      200704,
+      200704,
+      200704,
+      200704,
+      200704,
+      200704,
+      200704,
+      200704,
+      200704
+    ],
+    "sha256": "879e0f6ce6215cf6eff2ed072dafc5879dbd6c41d053bd348dd7ca9f424ef62e",
+    "complete_pixels": 200704
+  },
+  "2021-10-04/mingora": {
+    "bands": [
+      "elevation",
+      "pre_vv",
+      "pre_vh",
+      "event_vv",
+      "event_vh",
+      "rain1",
+      "rain3",
+      "rain7",
+      "surface",
+      "root"
+    ],
+    "dem": "NASA/NASADEM_HGT/001",
+    "direction": "ASCENDING",
+    "event": "S1A_IW_GRDH_1SDV_20211004T131346_20211004T131411_039970_04BB0C_EAAD",
+    "event_utc": "2021-10-04T13:13:46",
+    "grid": {
+      "affineTransform": {
+        "scaleX": 30,
+        "scaleY": -30,
+        "translateX": 251700,
+        "translateY": 3858540
+      },
+      "crsCode": "EPSG:32643",
+      "dimensions": {
+        "height": 448,
+        "width": 448
+      }
+    },
+    "imerg": "NASA/GPM_L3/IMERG_V07",
+    "orbit": 173,
+    "pre": "S1A_IW_GRDH_1SDV_20210922T131345_20210922T131410_039795_04B4F3_DB9F",
+    "rain_1d_count": 48,
+    "rain_3d_count": 144,
+    "rain_7d_count": 336,
+    "rain_end_exclusive_utc": "2021-10-04T13:00:00",
+    "smap": "20211004_1030",
+    "smap_collection": "NASA/SMAP/SPL4SMGP/008",
+    "smap_midpoint_utc": "2021-10-04T10:30:00",
+    "valid_pixels": [
+      200704,
+      200704,
+      200704,
+      200704,
+      200704,
+      200704,
+      200704,
+      200704,
+      200704,
+      200704
+    ],
+    "sha256": "90dc4aba7b967f82f25ddaf5288199cb5adcc7b910af2b4f76ec971b8755ea6a",
+    "complete_pixels": 200704
+  },
+  "2025-06-29/full": {
+    "bands": [
+      "elevation",
+      "pre_vv",
+      "pre_vh",
+      "event_vv",
+      "event_vh",
+      "rain1",
+      "rain3",
+      "rain7",
+      "surface",
+      "root"
+    ],
+    "dem": "NASA/NASADEM_HGT/001",
+    "direction": "DESCENDING",
+    "event": "S1A_IW_GRDH_1SDV_20250629T010720_20250629T010745_059854_076F25_65DC",
+    "event_utc": "2025-06-29T01:07:20",
+    "grid": {
+      "affineTransform": {
+        "scaleX": 30,
+        "scaleY": -30,
+        "translateX": 248760,
+        "translateY": 3853200
+      },
+      "crsCode": "EPSG:32643",
+      "dimensions": {
+        "height": 448,
+        "width": 768
+      }
+    },
+    "imerg": "NASA/GPM_L3/IMERG_V07",
+    "orbit": 107,
+    "pre": "S1A_IW_GRDH_1SDV_20250617T010721_20250617T010746_059679_076911_6504",
+    "rain_1d_count": 48,
+    "rain_3d_count": 144,
+    "rain_7d_count": 336,
+    "rain_end_exclusive_utc": "2025-06-29T01:00:00",
+    "smap": "20250628_2230",
+    "smap_collection": "NASA/SMAP/SPL4SMGP/008",
+    "smap_midpoint_utc": "2025-06-28T22:30:00",
+    "valid_pixels": [
+      344064,
+      286020,
+      286020,
+      287246,
+      287246,
+      344064,
+      344064,
+      344064,
+      344064,
+      344064
+    ],
+    "sha256": "7cc3475cf506a1c01c0dbd4a8a811de9b82021c5f10848279b399a95c90ee27a",
+    "complete_pixels": 286020
+  },
+  "2025-07-03/full": {
+    "bands": [
+      "elevation",
+      "pre_vv",
+      "pre_vh",
+      "event_vv",
+      "event_vh",
+      "rain1",
+      "rain3",
+      "rain7",
+      "surface",
+      "root"
+    ],
+    "dem": "NASA/NASADEM_HGT/001",
+    "direction": "ASCENDING",
+    "event": "S1A_IW_GRDH_1SDV_20250703T131344_20250703T131409_059920_07716D_66EB",
+    "event_utc": "2025-07-03T13:13:44",
+    "grid": {
+      "affineTransform": {
+        "scaleX": 30,
+        "scaleY": -30,
+        "translateX": 248760,
+        "translateY": 3853200
+      },
+      "crsCode": "EPSG:32643",
+      "dimensions": {
+        "height": 448,
+        "width": 768
+      }
+    },
+    "imerg": "NASA/GPM_L3/IMERG_V07",
+    "orbit": 173,
+    "pre": "S1A_IW_GRDH_1SDV_20250621T131344_20250621T131409_059745_076B57_18B8",
+    "rain_1d_count": 48,
+    "rain_3d_count": 144,
+    "rain_7d_count": 336,
+    "rain_end_exclusive_utc": "2025-07-03T13:00:00",
+    "smap": "20250703_1030",
+    "smap_collection": "NASA/SMAP/SPL4SMGP/008",
+    "smap_midpoint_utc": "2025-07-03T10:30:00",
+    "valid_pixels": [
+      344064,
+      344064,
+      344064,
+      344064,
+      344064,
+      344064,
+      344064,
+      344064,
+      344064,
+      344064
+    ],
+    "sha256": "4600789a346683052b51b679b6c7960e05534b603def50206313354a9311235d",
+    "complete_pixels": 344064
+  }
+}

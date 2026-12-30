@@ -1,0 +1,87 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>What transfers across floods in the Swat Valley?</title>
+<style>
+@page{size:A4;margin:16mm 18mm}
+body{max-width:174mm;margin:2em auto;color:#172e39;font:11pt/1.41 Georgia,serif}
+h1,h2,h3,header,footer,table,figcaption,.tag{font-family:Arial,sans-serif}
+h1{font-size:24pt;line-height:1.13;letter-spacing:-.7pt;margin:18pt 0}
+h2{font-size:15pt;margin:15pt 0 6pt}h3{font-size:11pt;margin:9pt 0 4pt}p{margin:6pt 0}
+header,footer,.tag{font-size:9pt;color:#00695c;font-weight:bold;letter-spacing:.8pt}
+header{display:flex;justify-content:space-between;border-bottom:1.5pt solid #00695c;padding-bottom:7pt}
+section{break-after:page;margin-bottom:3em}section:last-child{break-after:auto}
+table{border-collapse:collapse;width:100%;font-size:9.4pt;margin:9pt 0;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #bfd1d2;padding:4pt;text-align:right}th:first-child,td:first-child{text-align:left}
+th{background:#e7f2ef}figure{margin:10pt 0}img{width:100%}figcaption,.refs{font-size:9.5pt;line-height:1.36}
+figcaption{color:#34505c;margin-top:4pt}a{color:#075d65}.maps{display:flex;gap:1%}.maps img{width:49.5%}
+@media print{body,section{margin:0}*{print-color-adjust:exact}}
+@media screen and (max-width:750px){body{margin:1rem}table{font-size:8pt}th,td{padding:2pt}}
+</style></head><body>
+<section><header><span>REMOTE SENSING OF FLOODS &nbsp; / &nbsp; RESEARCH DRAFT</span><span>01</span></header>
+<h1>Historical water improves spatial flood mapping but weakens transfer between two 2025 observations in the Swat Valley, Pakistan</h1>
+<h2>Abstract</h2>
+<p>Flood mapping in mountain valleys requires distinguishing transient inundation from a persistent river corridor. We asked whether adding historical water occurrence to local terrain and radar features improves flood ranking at new locations and on another date. We compared four input sets using a compact convolutional neural network (CNN), three random seeds and two Sentinel-2 flood assessments by the United Nations Satellite Centre (UNOSAT). In a spatially blocked evaluation on 20 August, adding historical water to local context increased the three-model ensemble's mean average precision (AP) from 0.1670 to 0.2425. The ordering reversed across dates. Training on August and evaluating against the 1 July assessment gave AP of 0.2308 with local context and 0.1775 with both feature groups. In the reverse direction the respective scores were 0.1759 and 0.0648. Restricting both assessments to their shared footprint preserved these differences. July radar and optical observations were separated by more than two days. These results describe agreement with preliminary satellite interpretations in one valley. They show why a within-event improvement requires separate testing on other dates.</p>
+<p class="tag">Keywords &nbsp; Sentinel-1 · flood extent · spatial validation · terrain · Swat</p>
+<h2>1 &nbsp; Introduction</h2>
+<p>Where should a mapping analyst look first after flooding? Radar can provide observations through cloud, but low radar returns can also occur over smooth surfaces and in mountain shadow. Permanent river channels add another ambiguity. A map of likely water may rank the channel highly while missing newly flooded land. The distinction matters when an analyst has time to inspect only a fraction of a valley.</p>
+<p>Roth et al. [1] demonstrated large-scale Sentinel-1 flood mapping during Pakistan's 2022 floods. A Swat case study [2] used optical imagery and permanent-water exclusion. Recent matched experiments on Sen1Floods11 [3] showed that input preparation can outweigh architecture choice and that performance falls on unseen events. Here we focus on a narrower question. Does the incremental benefit of historical water persist when the observation date changes in a steep river valley?</p>
+<p>Two explanations compete. Historical occurrence may help locate flood-prone valley floors, or it may encourage reliance on a particular event's proximity to an established channel. We compare matched models with and without this information, repeat the analysis within shared geographic coverage and quantify the consequences of a limited review budget.</p>
+</section>
+<section><header><span>SWAT VALLEY &nbsp; / &nbsp; DATA AND METHODS</span><span>02</span></header>
+<h2>2 &nbsp; Study area and observations</h2>
+<p>The 23.04 × 13.44 km grid covers the Mingora reach of the Swat River in northern Pakistan. We rasterized UNOSAT flood polygons and analysis boundaries [4,5] by pixel centre on a 768 × 448 grid in UTM zone 43N. Within each boundary, 1 denotes mapped flood and 0 denotes no mapped flood. Outside pixels were excluded. Only part of the larger July assessment intersects the grid. Neither assessment had field validation.</p>
+<table><tr><th>Optical reference (UTC)</th><th>Radar (UTC)</th><th>Covered</th><th>Flood</th><th>Share</th></tr>
+<tr><td>1 Jul 2025, 05:56</td><td>3 Jul, 13:13:44</td><td>141,840</td><td>5,708</td><td>4.02%</td></tr>
+<tr><td>20 Aug 2025, 08:35</td><td>20 Aug, 13:13:43</td><td>276,895</td><td>4,055</td><td>1.46%</td></tr></table>
+<p>Both main Sentinel-1A acquisitions were ascending on relative orbit 173. A descending acquisition on 29 June provided a sensitivity comparison. We used the corresponding radar pass 12 days earlier for each change calculation. Flooding reported on 27 June preceded the July assessment. We cannot infer the peak inundation footprint from that assessment. Additional locality reports for 2016, 2020 and 2021 supplied search dates but no pixel labels.</p>
+<h2>3 &nbsp; Methods</h2>
+<h3>3.1 &nbsp; Matched input sets</h3>
+<p>The original 16 channels comprised NASADEM elevation, slope, two aspect components, wetness and drainage-height proxies, Sentinel-1 VV and VH, their dB difference, changes in both channels, IMERG rainfall over one, three and seven days, and two SMAP soil moisture estimates. The terrain proxies rely on local relief and candidate drainage locations. They do not represent routed flow. Weather information remains coarse after resampling to 30 m.</p>
+<p>Local context added nine channels. We computed log(1 + elevation above the minimum) in 17, 49 and 97 pixel squares, together with the 3 × 3 median and 13 × 13 mean and standard deviation of each radar polarization. Historical water added eight channels from JRC Global Surface Water v1.4, 1984–2021 [6]. These included occurrence, distances to four occurrence thresholds (1%, 10%, 50%, 90%) capped at 1.5 km and mean occurrence in 9, 33 and 99 pixel squares. Masked JRC cells were assigned zero detected occurrence. The four variants contained 16, 25, 24 and 33 inputs.</p>
+<h3>3.2 &nbsp; Learning and controls</h3>
+<p>A 1 × 1 projection, two 3 × 3 convolutions and a 1 × 1 output used 24, 16, 12 and one channels respectively. Hidden layers used ReLU. We standardized each channel using training pixels and clipped to ±6 standard deviations. AdamW used a 0.002 learning rate for eight epochs of 24 batches of eight 48 × 48 patches. Half of patch centres came from each class. Loss combined soft Dice and binary cross-entropy weighted by the square root of the training negative-to-positive ratio.</p>
+</section>
+<section><header><span>SWAT VALLEY &nbsp; / &nbsp; EVALUATION AND RESULTS</span><span>03</span></header>
+<p>Each ensemble averaged sigmoid scores from three runs (base seeds 42, 142, 242, plus the zero-based fold index for spatial tests). Controls included negative VV, negative VV change, and histogram gradient boosting with 100 iterations, 15 leaves and learning rate 0.08. The latter used identical input sets. We also examined equal-weight averages of CNN and boosting percentile ranks. Earlier forest and U-Net runs serve as descriptive baselines because training recipes differ.</p>
+<h3>3.3 &nbsp; Evaluation design</h3>
+<p>Three contiguous 256-column strips partitioned August. Each was held out once, excluding an additional 50 columns from adjacent training areas. No held-out labels entered training. Static terrain preprocessing used the complete tile. Models were then refitted on all eligible pixels of one date and evaluated against the other date. Both dates share geography. August-to-July is a retrospective test. Neither direction measures forecasts or transfer to another basin.</p>
+<p>Average precision summarizes precision over successive increases in recall [7]. The spatial score gives each strip equal weight. Transfer AP pools each target footprint. To illustrate constrained review, we selected the top 1%, 2% and 5% within each evaluation unit, rounding up with raster-order tie breaking. These fractions represent scenarios, not optimized flood thresholds. We resampled fixed predictions in paired square blocks within each strip, drawing 500 replicates per block size. These intervals describe spatial sensitivity conditional on fitted models.</p>
+<h2>4 &nbsp; Results</h2>
+<figure><img src="comparison.svg" alt="AP for four CNN input sets across three evaluations"><figcaption>Figure 1. Average precision of three-seed ensembles. Each addition is relative to the original inputs. Compare input sets within each panel because coverage and prevalence differ between panels.</figcaption></figure>
+<p>The combined CNN led the August spatial evaluation in the west (0.2183), centre (0.4235) and east (0.0858) among the four matched CNNs. Its mean AP of 0.2425 exceeded the original-input CNN (0.1050), the context CNN (0.1670) and historical water added alone (0.1431). The strongest boosted-tree spatial variant used both groups (0.1325). The earlier random forest and compact U-Net reached 0.0864 and 0.0841.</p>
+<p>Across individual seeds, the combined CNN averaged 0.2178 (sample SD 0.0281), compared with 0.1578 (0.0132) for context. For the ensemble AP difference of 0.0755, the central 95% of paired block differences spanned 0.0263–0.1145 at 960 m and 0.0225–0.1208 at 1,920 m. Two larger-block replicates lacked positives in a strip and were excluded.</p>
+</section>
+<section><header><span>SWAT VALLEY &nbsp; / &nbsp; TRANSFER AND ERRORS</span><span>04</span></header>
+<h2>4.1 &nbsp; Performance across dates</h2>
+<table><tr><th>Ranking method</th><th>July AP</th><th>July F1</th><th>August AP</th><th>August F1</th></tr>
+<tr><td>VV decrease</td><td>0.0413</td><td>0.0503</td><td>0.0177</td><td>0.0354</td></tr>
+<tr><td>Boosting, both groups</td><td>0.2048</td><td>0.2104</td><td>0.0691</td><td>0.0625</td></tr>
+<tr><td>CNN, original</td><td>0.2163</td><td>0.1688</td><td>0.0635</td><td>0.0726</td></tr>
+<tr><td>CNN, water history</td><td>0.1141</td><td>0.1013</td><td>0.0464</td><td>0.0042</td></tr>
+<tr><td>CNN, context</td><td>0.2308</td><td>0.1741</td><td>0.1759</td><td>0.2735</td></tr>
+<tr><td>CNN, both groups</td><td>0.1775</td><td>0.1446</td><td>0.0648</td><td>0.0167</td></tr>
+<tr><td>Rank blend, context</td><td>0.2314</td><td>0.2011</td><td>0.1352</td><td>0.2099</td></tr>
+<tr><td>Rank blend, both</td><td>0.2264</td><td>0.2341</td><td>0.0670</td><td>0.0344</td></tr></table>
+<figcaption>Table 2. Columns name the target reference. Training used the other date. F1 uses the top 2% of the target area. All settings and per-seed results appear in the supplementary CSV files.</figcaption>
+<p>Historical water reduced context CNN transfer AP by 0.0533 in July and 0.1112 in August. Across the 114,484 cells common to both assessment footprints, only 205 were marked flooded twice. Restricting evaluation to these cells of shared coverage gave context versus combined AP of 0.2704 versus 0.2316 in July and 0.1960 versus 0.0670 in August. Unequal geographic coverage alone cannot explain the reversal.</p>
+<figure><div class="maps"><img src="errors_2025-07-03.png" alt="July comparison"><img src="errors_2025-08-20.png" alt="August comparison"></div>
+<figcaption>Figure 2. Context CNN at 2% review capacity, July (left) and August (right). Dark green denotes selected mapped flood, orange missed flood, blue selected cells without mapped flood, grey remaining coverage and white excluded area. North is up. Black bars span 3 km.</figcaption></figure>
+<p>In July, 744 of 2,837 selected cells coincided with mapped flood (precision 26.2%, recall 13.0%, IoU 0.0954). In August, 1,312 of 5,538 did so (23.7%, 32.4%, 0.1584). Expanding review to 5% increased recall to 28.4% and 56.9%, respectively. In July, 4.02% of covered cells were mapped flood, so even ideal 2% selection could recover at most half.</p>
+</section>
+<section><header><span>SWAT VALLEY &nbsp; / &nbsp; INTERPRETATION</span><span>05</span></header>
+<h2>5 &nbsp; Discussion</h2>
+<p>Historical occurrence helped the CNN rank places within August, yet reduced performance when the training date changed. A plausible explanation is that the relationship between the river corridor and newly flooded areas varied between assessments. A second explanation is a change in sensor timing, surface conditions or reference mapping. The ablation identifies a difference between feature sets. It cannot separate these physical mechanisms. For a new storm, we would retain the local-context CNN as a candidate and compare it prospectively with the combined model.</p>
+<p>July radar followed the optical reference by 55 h 18 min, compared with 4 h 39 min in August. On the 89,766 cells covered by both July-related radar pairs and the July reference, only 536 were flood positives. The context CNN reached AP 0.1088 using 29 June radar and 0.1262 using 3 July radar. The combined model reached 0.0702 and 0.0835. This comparison changes viewing geometry as well as timing. It illustrates sensitivity to acquisition choice and the large change in prevalence after restricting coverage.</p>
+<p>Only two assessment dates from one monsoon were available. Earlier experiments informed the design and reused the August folds. Pixel counts, seeds and spatial resamples cannot establish uncertainty across independent storms. Differences in reference-water definitions, optical interpretation, mixed pixels, terrain shadow and the assignment of missing historical observations to zero may affect scores. High false-alarm and omission counts preclude operational use. Future tests should freeze the models, obtain time-matched independently mapped flood extents across years and basins, and audit missed inundation near settlements.</p>
+<h2>6 &nbsp; Conclusion</h2>
+<p>In this Swat case study, the best CNN inputs for ranking new locations within one observation differed from those for ranking another date. Reporting both evaluations exposed a limitation that the August spatial score alone would have concealed.</p>
+<h3>Data and reproducibility</h3>
+<p class="refs">The accompanying repository contains acquisition scripts, source identifiers, model settings, per-seed scores and evaluation code. Upstream data access conditions apply. UNOSAT assessments are preliminary. The analysis uses modified Copernicus Sentinel data, NASA products and EC JRC/Google surface-water data. The authors must confirm authorship, funding, competing interests and data access statements before submission.</p>
+<h3>References</h3>
+<div class="refs">
+<p>[1] Roth F et al. (2023). <a href="https://doi.org/10.5194/nhess-23-3305-2023">Sentinel-1-based analysis of the severe flood over Pakistan 2022</a>. NHESS 23, 3305–3317.</p>
+<p>[2] <a href="https://journal.moripublishing.com/index.php/injoes/article/view/1398">Flood Inundation Mapping and Spatial Analysis: A Case Study of the 2022 Massive Flood in Swat, Khyber Pakhtunkhwa, Pakistan</a>. Indonesian Journal of Earth Sciences. Abstract consulted.</p>
+<p>[3] Ubaida A et al. (2026). <a href="https://doi.org/10.3390/rs18213769">Integrating Multi-Source Geospatial Data and Evaluating Model Architecture for Deep Learning-Based Flood Inundation Mapping</a>. Remote Sensing 18, 3769.</p>
+<p>[4–5] UNOSAT (2025). Satellite assessments for <a href="https://unosat.org/our_products/4143">1 July, product 4143</a> and <a href="https://unosat.org/our_products/4177">20 August, product 4177</a>.</p>
+<p>[6] EC JRC / Google. <a href="https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater">Global Surface Water v1.4</a>, 1984–2021.</p>
+<p>[7] Saito T, Rehmsmeier M (2015). <a href="https://doi.org/10.1371/journal.pone.0118432">The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets</a>. PLOS ONE 10, e0118432.</p>
+</div></section></body></html>
