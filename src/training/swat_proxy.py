@@ -38,25 +38,26 @@ def spatial_folds(valid, gap=50):
         yield label, train, test
 
 
-def main():
+def evaluate(output, report, features):
     folder = ROOT / DAY / "full"
     source = json.loads((folder / "sources.json").read_text())
     if source["event_utc"][:10] != DAY:
         raise ValueError("Radar date differs from UNOSAT date")
     x, y, valid, profile = read_pair(folder / "stack.tif", ROOT / "unosat/full.tif")
+    inputs = features(x, profile)
     result = dict(date=DAY, reference="UNOSAT 4177 satellite agreement only, no field validation",
                   valid=int(valid.sum()), positive=int(y[valid].sum()), gap_m=1500, folds={})
-    scores = {m: np.full(y.shape, np.nan, dtype="float32") for m in MODES}
+    scores = {m: np.full(y.shape, np.nan, dtype="float32") for m in inputs}
     for name, train, test in spatial_folds(valid):
         if any(np.unique(y[m]).size != 2 for m in (train, test)):
             raise ValueError(f"Missing a reference class in {name}")
         row = dict(training=int(train.sum()), tested=int(test.sum()), positive=int(y[test].sum()),
                    prevalence=float(y[test].mean()), average_precision={})
-        for mode, n in MODES.items():
+        for mode, data in inputs.items():
             model = RandomForestClassifier(n_estimators=40, max_depth=12, min_samples_leaf=5,
                                            class_weight="balanced", random_state=42, n_jobs=1)
-            model.fit(x[train][:, :n], y[train])
-            pred = model.predict_proba(x[test][:, :n])[:, 1]
+            model.fit(data[train], y[train])
+            pred = model.predict_proba(data[test])[:, 1]
             scores[mode][test] = pred
             row["average_precision"][mode] = float(average_precision_score(y[test], pred))
         result["folds"][name] = row
@@ -68,11 +69,16 @@ def main():
             raise ValueError("Incomplete spatial evaluation")
         result["mean_ap"][mode] = float(np.mean(
             [r["average_precision"][mode] for r in result["folds"].values()]))
-        with rasterio.open(ROOT / f"blocked_{mode}.tif", "w", **profile) as dst:
+        with rasterio.open(output / f"blocked_{mode}.tif", "w", **profile) as dst:
             dst.write(data, 1)
             dst.set_band_description(1, "Held-out ranking score, not a calibrated risk probability")
-    (ROOT / "proxy_results.json").write_text(json.dumps(result, indent=2, allow_nan=False))
+    (output / report).write_text(json.dumps(result, indent=2, allow_nan=False))
     print(result["mean_ap"])
+
+
+def main():
+    evaluate(ROOT, "proxy_results.json",
+             lambda x, profile: {mode: x[:, :, :n] for mode, n in MODES.items()})
 
 
 if __name__ == "__main__":

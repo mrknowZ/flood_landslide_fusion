@@ -15,7 +15,8 @@ from src.data.swat_events import ROOT as EVENTS, PASSES
 from src.training.swat_proxy import ROOT, DAY, spatial_folds
 
 DEEP = Path("exports/swat_deep")
-MODELS = {"unet": "Compact U-Net", "dilated_cnn": "Dilated CNN", "full": "Random forest"}
+MODELS = {"context": "Context CNN", "fusion": "Forest + water", "history": "Water only",
+          "unet": "Compact U-Net", "dilated_cnn": "Dilated CNN", "full": "Random forest"}
 DATES = {DAY: "UNOSAT flood assessment", "2025-08-15": "Flash-flood reports",
          "2025-06-28": "One day after the 27 June river surge",
          "2024-04-15": "Rain and slope disruption · no confirmed flood extent",
@@ -52,7 +53,12 @@ def models():
     valid = np.isfinite(reference)
     results = {}
     for key, name in MODELS.items():
-        folder, metrics = (ROOT, "proxy_results") if key == "full" else (DEEP, "deep_results")
+        if key in ("fusion", "history"):
+            folder, metrics = Path("exports/swat_history"), "history_results"
+        elif key == "context":
+            folder, metrics = Path("exports/swat_context"), "context_results"
+        else:
+            folder, metrics = (ROOT, "proxy_results") if key == "full" else (DEEP, "deep_results")
         report = json.loads((folder / f"{metrics}.json").read_text())
         with rasterio.open(folder / f"blocked_{key}.tif") as ds:
             score = ds.read(1, masked=True).filled(np.nan)
@@ -93,8 +99,38 @@ def event_windows():
     return dates
 
 
+def review_images():
+    folder = Path("exports/slide_review/30")
+    manifest = json.loads((folder / "manifest.json").read_text())
+    with Path("references/swat_observations.csv").open(encoding="utf-8-sig", newline="") as handle:
+        observations = {r["id"]: r for r in csv.DictReader(handle) if r["event_type"] == "landslide"}
+    reviews = []
+    for key, entry in manifest.items():
+        record = observations[key]
+        item = dict(location=record["location"], source=record["source"], grid=entry["grid"])
+        paired = True
+        for side in ("before", "after"):
+            with rasterio.open(folder / f"{key}_{side}.tif") as ds:
+                grid = GRIDS[entry["grid"]]["affineTransform"]
+                if (ds.shape != (448, 448) or ds.crs.to_epsg() != 32643 or ds.transform !=
+                        rasterio.Affine(30, 0, grid["translateX"], 0, -30, grid["translateY"])):
+                    raise ValueError("Unexpected image grid")
+                rgb = ds.read([1, 2, 3]).transpose(1, 2, 0) * (255 / 3000)
+                visible = ds.read(5) > 0
+                paired = paired & visible
+                rgb[~visible] = [15, 44, 53]
+                item[side] = encode(rgb)
+                item[side + "_start"] = entry[side]["start"]
+        if not np.isclose(paired.mean(), entry["paired_coverage"]):
+            raise ValueError("Review coverage mismatch")
+        item["coverage"] = float(paired.mean())
+        reviews.append(item)
+    return reviews
+
+
 if __name__ == "__main__":
     data = models()
+    data["reviews"] = review_images()
     data["events"] = event_windows()
     with Path("references/swat_landslides.csv").open(encoding="utf-8-sig", newline="") as handle:
         data["sites"] = list(csv.DictReader(handle))

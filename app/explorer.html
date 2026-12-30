@@ -40,6 +40,10 @@ footer{border-top:1px solid #cddbd9;padding:16px 0 24px;margin-top:24px}.scroll{
 .pin{position:absolute;transform:translate(-50%,-50%);border:2px solid white;border-radius:50%;width:28px;height:28px;padding:0;color:#18343d;background:#fab95a;box-shadow:0 1px 5px #0f2638}
 #sites td{font-size:14px}#sites small{display:block}
 @media(max-width:900px){.field{display:block}#terrain{max-width:330px;margin:auto auto 14px}.scroll table{min-width:0}.scroll thead{display:none}.scroll tr{display:block;border-bottom:1px solid #b9d2cf;padding:10px 0}.scroll td{display:block;border:0;padding:2px}.scroll td:first-child{font-weight:bold}}
+#scores{font-size:13px;font-variant-numeric:tabular-nums}#scores td,#scores th{padding:7px 3px}#scores td:last-child{font-weight:bold}
+@media(max-width:430px){#scores{font-size:11px}#scores th,#scores td{padding:7px 1px}}
+#review{max-width:100%;min-width:0;width:100%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.pair img{width:100%;display:block;margin-top:6px}
+@media(max-width:600px){.pair{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header><div><div class="tag"><svg class="logo" viewBox="0 0 44 36" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 23 16 4 23 15 30 7 42 23M9 14 15 17 20 11M2 27Q11 22 22 27T42 27M2 33Q11 28 22 33T42 33"/></svg><b>Swat Observatory</b></div>
@@ -55,7 +59,7 @@ footer{border-top:1px solid #cddbd9;padding:16px 0 24px;margin-top:24px}.scroll{
 <div class="stats"><div><small>Area analyzed</small><b id="area"></b></div><div><small>Mapped flood</small><b id="extent"></b></div><div><small>Potentially exposed buildings</small><b id="buildings"></b></div></div></div>
 <aside class="card pad"><div class="label">Model evaluation</div><h2>Average precision</h2>
 <div class="chooser" id="chooser"></div><p class="muted">Select a model to change the map. Higher values mean better ranking of pixels UNOSAT marked as flooded.</p>
-<table id="scores"><thead><tr><th>Section</th><th>U-Net</th><th>Dilated CNN</th><th>Forest</th></tr></thead><tbody></tbody></table>
+<table id="scores"><thead><tr><th>Model</th><th>West</th><th>Central</th><th>East</th><th>Mean</th></tr></thead><tbody></tbody></table>
 <div class="note" aria-live="polite" id="insight"></div><details><summary>How to read these results</summary><p>Each model learned from two sections and was tested on the third. A 1.5 km gap separates training and test pixels. The mean gives each section equal weight. Scores are uncalibrated. Average precision is not the percentage of pixels classified correctly.</p></details></aside>
 </div></section>
 <section id="rain" hidden><div class="intro"><div class="label">Four observation windows &nbsp; / &nbsp; NASA IMERG</div><h1>Rainfall before the radar pass</h1>
@@ -65,10 +69,15 @@ footer{border-top:1px solid #cddbd9;padding:16px 0 24px;margin-top:24px}.scroll{
 <p class="muted">Ranges show the preceding 24 hours of rainfall. Coverage is the share of pixels with all 16 model inputs available. Madyan and Bahrain overlap. These windows do not measure flood extent.</p></div></section>
 <section id="land" hidden><div class="intro"><div class="label">Field evidence &nbsp; / &nbsp; Swat Valley</div><h1>Roadside slope observations</h1><p>Locations recorded on 6–10 April 2018 in a JICA field survey. Each row describes a site, not the boundary of a 2025 landslide.</p></div>
 <div class="field"><div id="terrain" aria-label="Shaded elevation with historic survey sites"><span class="maplabel">NASA elevation · North up</span></div><div class="card pad"><h2>Survey locations</h2><p class="muted">Select a numbered point to locate its survey record. Positions are approximate. Failure dates are unknown.</p><div class="scroll"><table id="sites"><thead><tr><th>Location</th><th>Survey point</th><th>Hazard</th><th>Evidence and limits</th></tr></thead><tbody></tbody></table></div>
-<div class="note"><b>2025 incident reports</b><p>PDMA recorded slope failures at <a href="https://rms.pdma.gov.pk/ViewDSR.aspx?DSRID=7312">Pir Phatay on 27 June</a> and <a href="https://rms.pdma.gov.pk/ViewDSR.aspx?DSRID=7399">Aseerat on 6 August</a>. The reports give place names without surveyed scar boundaries. No landslide model was evaluated against these points.</p></div></div></div></section>
+<div class="note"><b>2025 incident reports</b><p>PDMA recorded slope failures at <a href="https://rms.pdma.gov.pk/ViewDSR.aspx?DSRID=7312">Pir Phatay on 27 June</a>, <a href="https://www.ndma.gov.pk/storage/sitreps/July2025/HFHoiffQ8oO2fDOMN6TB.pdf#page=7">Babu Khawazakhela (21-22 July reporting window)</a> and <a href="https://rms.pdma.gov.pk/ViewDSR.aspx?DSRID=7399">Aseerat on 6 August</a>. The reports give place names without surveyed scar boundaries. These reports cannot identify individual training pixels.</p></div></div></div>
+<div class="card pad" style="margin-top:18px"><h2>2025 satellite review</h2>
+<p>Choose a report to compare two 20-day Sentinel-2 composites around the reporting dates. Each image shows a 13.44 km square near the named locality. The exact failure may lie outside the square. Dark blue marks missing or excluded pixels.</p>
+<select id="review" aria-label="Landslide report"></select>
+<div class="pair"><div><b id="beforeDate"></b><img id="before" alt="Before the report"></div><div><b id="afterDate"></b><img id="after" alt="After the report"></div></div>
+<p id="coverage"></p><a id="report">Read the incident report</a></div></section>
 <section id="about" hidden><div class="intro"><div class="label">Methods &amp; provenance</div><h1>What the maps measure</h1></div>
 <div class="card pad copy"><h2>Flood reference</h2><p><a href="https://unosat.org/products/4177">UNOSAT product 4177</a> uses Sentinel-2 imagery. Its 20 August 2025 flood, analysis and building layers are preliminary. The analysis polygon defines the area evaluated. A building record indicates possible exposure, not confirmed damage.</p>
-<h2>Model inputs</h2><p>Sentinel-1 radar, NASADEM terrain, IMERG rainfall and SMAP soil moisture supply 16 inputs. The radar passed about 4 hours and 39 minutes after the reported optical observation. Water could have moved in that interval. The map covers one event, with no independent storm test.</p>
+<h2>Model inputs</h2><p>Sentinel-1 radar, NASADEM terrain, IMERG rainfall and SMAP soil moisture supply 16 inputs. Context CNN adds local relief and radar texture. Forest + water adds eight features from <a href="https://developers.google.com/earth-engine/datasets/catalog/JRC_GSW1_4_GlobalSurfaceWater">JRC Global Surface Water (1984-2021)</a>. Water only uses those eight features alone. The radar passed about 4 hours and 39 minutes after the reported optical observation. Water could have moved in that interval. The map covers one event, with no independent storm test.</p>
 <h2>Evaluation area</h2><p>Each map shows three adjacent prediction strips. Boundaries between strips can reflect different model fits. Cyan marks reference flood pixels. Orange marks stronger model scores. The darkened margin was excluded. Terrain shading is derived from elevation and is shown for orientation.</p>
 <h2>Additional events</h2><p>Read the accounts of <a href="https://www.dawn.com/news/1706887">August 2022</a>, <a href="https://www.dawn.com/news/amp/1748579">April 2023</a> and <a href="https://ndma.gov.pk/public/storage/sitreps/June2025/POmrubURNXLaCzPb9NDt.pdf">June 2025</a>. None provides pixel-level validation for the model comparison.</p>
 <button id="download">Download model scores · CSV</button></div></section>
@@ -84,24 +93,44 @@ $('area').textContent=study.stats.analysis_km2.toFixed(1)+' km²';
 $('extent').textContent=study.stats.flood_km2.toFixed(2)+' km²';
 $('buildings').textContent=study.stats.exposed_building_points.toLocaleString('en-US');
 $('swipe').oninput=e=>{$('map').style.setProperty('--split',e.target.value+'%');$('ref').style.opacity=e.target.value==0?0:1};
+study.reviews.forEach((r,i)=>$('review').add(new Option(r.location,i)));
+$('review').onchange=()=>{
+ const r=study.reviews[$('review').selectedIndex];
+ for(const side of ['before','after']){
+  $(side).src=r[side];
+  $(side+'Date').textContent=(side==='before'?'Before':'After')+' / 20 days from '+r[side+'_start'];
+ }
+ $('coverage').textContent=(100*r.coverage).toFixed(1)+'% of the '+r.grid+' grid has observations in both periods. Vegetation and bare soil only. Changes require independent verification.';
+ $('report').href=r.source;
+};
+$('review').onchange();
 const keys=Object.keys(study.models);
-const insights={unet:'U-Net leads in the west and central sections. In the east it scored close to the mapped flood share of 0.0046.',dilated_cnn:'The dilated CNN had the lowest mean. Its eastern score was close to the mapped flood share of 0.0046.',full:'The random forest has the highest mean. Its advantage in the east offsets lower scores in the west and center.'};
+const insights={
+ context:'The highest mean comes largely from the central section. This network uses valley relief and local radar patterns.',
+ fusion:'Adding historical water occurrence to the forest improved its ranking in all three sections. It leads in the west and east.',
+ history:'A forest using only past water patterns ranked flood pixels poorly. It sees no radar or weather from this event.',
+ unet:'The earlier U-Net was strongest in the center and weakest in the east.',
+ dilated_cnn:'The eastern score was close to the mapped flood share of 0.0046.',
+ full:'The baseline forest uses the original 16 inputs. Compare it with Forest + water to see the effect of adding historical water patterns.'
+};
 function select(k){
  const m=study.models[k]; $('pred').src=m.image;
  $('predlabel').innerHTML='<i class="dot orange"></i>'+m.name;
  [...$('chooser').children].forEach((b,i)=>b.setAttribute('aria-pressed',keys[i]===k));
- [...$('scores').rows].forEach(row=>[...row.cells].forEach((cell,i)=>cell.classList.toggle('picked',keys[i-1]===k)));
+ [...$('scores').tBodies[0].rows].forEach((row,i)=>row.classList.toggle('picked',keys[i]===k));
  $('insight').innerHTML='<b>'+m.name+' · '+m.mean.toFixed(4)+' mean AP</b><p>'+insights[k]+'</p>';
 }
 keys.forEach(k=>{let b=document.createElement('button');b.textContent=study.models[k].name;b.onclick=()=>select(k);$('chooser').append(b)});
-const csv=['Section,'+keys.map(k=>study.models[k].name).join(',')];
-for(const region of ['west','central','east','mean']){
- const row=$('scores').tBodies[0].insertRow();row.className=region;
- row.insertCell().textContent=region[0].toUpperCase()+region.slice(1);
- let vals=keys.map(k=>region==='mean'?study.models[k].mean:study.models[k].folds[region]);
- vals.forEach(v=>row.insertCell().textContent=v.toFixed(4));csv.push([region,...vals].join(','));
+const csv=['Model,West,Central,East,Mean'];
+for(const key of keys){
+ const m=study.models[key];
+ const row=$('scores').tBodies[0].insertRow();
+ row.insertCell().textContent=m.name;
+ const vals=[m.folds.west,m.folds.central,m.folds.east,m.mean];
+ vals.forEach(v=>row.insertCell().textContent=v.toFixed(4));
+ csv.push([m.name,...vals].join(','));
 }
-select('unet');
+select('context');
 $('download').onclick=()=>{const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv.join('\n'));a.download='swat-average-precision.csv';a.click()};
 for(const d of Object.keys(study.events))$('date').add(new Option(new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}),d));
 $('date').onchange=()=>{

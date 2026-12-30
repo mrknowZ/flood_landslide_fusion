@@ -1,0 +1,78 @@
+{
+  "date": "2025-08-20",
+  "reference": "UNOSAT 4177 satellite agreement only, no field validation",
+  "valid": 276895,
+  "positive": 4055,
+  "gap_m": 1500,
+  "seed": 42,
+  "patch": 48,
+  "epochs": 8,
+  "batch": 8,
+  "steps_per_epoch": 24,
+  "channels": [
+    "elevation",
+    "slope",
+    "aspect_sin",
+    "aspect_cos",
+    "twi",
+    "hand",
+    "vv_db",
+    "vh_db",
+    "vv_vh_ratio",
+    "delta_vv",
+    "delta_vh",
+    "gpm_1d_api",
+    "gpm_3d_api",
+    "gpm_7d_api",
+    "smap_surface_sm",
+    "smap_rootzone_sm",
+    "local_relief_510m",
+    "local_relief_1470m",
+    "local_relief_2910m",
+    "vv_median3",
+    "vv_mean13",
+    "vv_std13",
+    "vh_median3",
+    "vh_mean13",
+    "vh_std13"
+  ],
+  "context_radius_pixels": 48,
+  "model_radius_pixels": 2,
+  "loss": "sqrt train class ratio weighted BCE + soft Dice",
+  "fixed_design": true,
+  "folds": {
+    "west": {
+      "training": 169455,
+      "tested": 87690,
+      "positive": 1896,
+      "prevalence": 0.021621621621621623,
+      "positive_weight": 11.386461411235059,
+      "average_precision": {
+        "context": 0.08191837058668516
+      }
+    },
+    "central": {
+      "training": 136275,
+      "tested": 101120,
+      "positive": 1750,
+      "prevalence": 0.017306170886075948,
+      "positive_weight": 8.818825108855377,
+      "average_precision": {
+        "context": 0.32486273631637996
+      }
+    },
+    "east": {
+      "training": 169060,
+      "tested": 88085,
+      "positive": 409,
+      "prevalence": 0.004643242322756428,
+      "positive_weight": 6.936626886496324,
+      "average_precision": {
+        "context": 0.03886421488595462
+      }
+    }
+  },
+  "mean_ap": {
+    "context": 0.1485484405963399
+  }
+}
