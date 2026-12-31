@@ -1,0 +1,22 @@
+{
+  "3649": {
+    "url": "https://unosat.org/static/unosat_filesystem/3649/FL20230729PAK_SHP.zip",
+    "sha256": "d227b01f7a7926d99802047591e4787e030e43ab580e1e745645f8905cff21dd",
+    "interval": "20230726_20230730",
+    "radar": "2023-07-26",
+    "covered": 2109,
+    "positive": 59,
+    "cloud": 0,
+    "outside": 26
+  },
+  "3906": {
+    "url": "https://unosat.org/static/unosat_filesystem/3906/FL20240804PAK_SHP.zip",
+    "sha256": "9b93cd8254af3cbffec6b62fcef64a19ee8583f18ea3a843157da202b44dff07",
+    "interval": "20240721_20240803",
+    "radar": "2024-08-01",
+    "covered": 2097,
+    "positive": 66,
+    "cloud": 38,
+    "outside": 0
+  }
+}
