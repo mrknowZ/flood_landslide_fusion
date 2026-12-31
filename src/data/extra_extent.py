@@ -20,7 +20,7 @@ AFFINE = rasterio.Affine(375, 0, 248760, 0, -375, 3853200)
 SHAPE = (35, 61)
 
 
-def mask(product):
+def mask(product, *, sample_transform=None):
     code, interval, radar = DATES[product]
     url = f"https://unosat.org/static/unosat_filesystem/{product}/{code}_SHP.zip"
     path = ROOT / f"{product}.zip"
@@ -45,13 +45,15 @@ def mask(product):
         polys = polys[~polys.is_empty]
         if polys.empty:
             return np.zeros(SHAPE, dtype=bool)
-        return rasterize(polys, out_shape=SHAPE, transform=AFFINE).astype(bool)
+        return rasterize(polys, out_shape=SHAPE, transform=AFFINE if sample_transform is None else sample_transform).astype(bool)
 
     area = burn("AnalysisExtent")
     cloud = burn("CloudObstruction")
     flood = burn("FloodExtent" if product==3649 else "MaximumFloodExtent")
     valid = area & ~cloud
     labels = np.where(valid, flood, 255).astype("uint8")
+    if sample_transform is not None:
+        return labels
     with rasterio.open(ROOT / f"{product}_375m.tif", "w", driver="GTiff", width=61, height=35,
                        count=1, crs="EPSG:32643", transform=AFFINE, dtype="uint8", nodata=255) as ds:
         ds.write(labels, 1)

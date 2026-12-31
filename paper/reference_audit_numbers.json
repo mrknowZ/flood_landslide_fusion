@@ -1,0 +1,119 @@
+{
+  "3649": {
+    "bounds": [
+      248760.0,
+      3840075.0,
+      271635.0,
+      3853200.0
+    ],
+    "shape": [
+      35,
+      61
+    ],
+    "counts": {
+      "0": 2050,
+      "1": 59,
+      "255": 26
+    },
+    "archive_sha256": "d227b01f7a7926d99802047591e4787e030e43ab580e1e745645f8905cff21dd",
+    "metadata_files": [
+      "FL20230729PAK_SHP/VIIRS_20230726_20230730_AnalysisExtent_PAK.cpg",
+      "FL20230729PAK_SHP/VIIRS_20230726_20230730_AnalysisExtent_PAK.shp.xml",
+      "FL20230729PAK_SHP/VIIRS_20230726_20230730_CloudObstruction_PAK.cpg",
+      "FL20230729PAK_SHP/VIIRS_20230726_20230730_CloudObstruction_PAK.shp.xml",
+      "FL20230729PAK_SHP/VIIRS_20230726_20230730_FloodExtent_PAK.cpg",
+      "FL20230729PAK_SHP/VIIRS_20230726_20230730_FloodExtent_PAK.shp.xml"
+    ],
+    "positive_2025_area_fraction_mean": 0.006779661016949152,
+    "positive_cells_with_any_2025_positive": 2
+  },
+  "3906": {
+    "bounds": [
+      248760.0,
+      3840075.0,
+      271635.0,
+      3853200.0
+    ],
+    "shape": [
+      35,
+      61
+    ],
+    "counts": {
+      "0": 2031,
+      "1": 66,
+      "255": 38
+    },
+    "archive_sha256": "9b93cd8254af3cbffec6b62fcef64a19ee8583f18ea3a843157da202b44dff07",
+    "metadata_files": [
+      "FL20240804PAK_SHP/VIIRS_20240721_20240803_AnalysisExtent_PAK.cpg",
+      "FL20240804PAK_SHP/VIIRS_20240721_20240803_AnalysisExtent_PAK.shp.xml",
+      "FL20240804PAK_SHP/VIIRS_20240721_20240803_CloudObstruction_PAK.cpg",
+      "FL20240804PAK_SHP/VIIRS_20240721_20240803_CloudObstruction_PAK.shp.xml",
+      "FL20240804PAK_SHP/VIIRS_20240721_20240803_MaximumFloodExtent_PAK.cpg",
+      "FL20240804PAK_SHP/VIIRS_20240721_20240803_MaximumFloodExtent_PAK.shp.xml",
+      "FL20240804PAK_SHP/VIIRS_20240721_20240803_MinimumFloodExtent_PAK.cpg",
+      "FL20240804PAK_SHP/VIIRS_20240721_20240803_MinimumFloodExtent_PAK.shp.xml"
+    ],
+    "positive_2025_area_fraction_mean": 0.0,
+    "positive_cells_with_any_2025_positive": 0
+  },
+  "cross_year": {
+    "positive_intersection": 42,
+    "positive_union": 83,
+    "both_valid": 2090,
+    "2023_positive_unknown_2024": 0
+  },
+  "2025_reference": {
+    "bounds": [
+      248760.0,
+      3839760.0,
+      271800.0,
+      3853200.0
+    ],
+    "counts": {
+      "0": 272840,
+      "1": 4055,
+      "255": 67169
+    }
+  },
+  "bahrain": {
+    "overlap_2025_reference_km2": 0.0,
+    "counts": {
+      "0": 168157,
+      "1": 0,
+      "255": 32547
+    },
+    "sha_matches": true,
+    "positive_centres_in_reference_bounds": 0
+  },
+  "khwazakhela": {
+    "overlap_2025_reference_km2": 0.0,
+    "counts": {
+      "0": 193412,
+      "1": 0,
+      "255": 7292
+    },
+    "sha_matches": true,
+    "positive_centres_in_reference_bounds": 0
+  },
+  "madyan": {
+    "overlap_2025_reference_km2": 0.0,
+    "counts": {
+      "0": 158573,
+      "1": 0,
+      "255": 42131
+    },
+    "sha_matches": true,
+    "positive_centres_in_reference_bounds": 0
+  },
+  "mingora": {
+    "overlap_2025_reference_km2": 108.864,
+    "counts": {
+      "0": 198717,
+      "1": 3,
+      "255": 1984
+    },
+    "sha_matches": true,
+    "positive_centres_in_reference_bounds": 0
+  }
+}

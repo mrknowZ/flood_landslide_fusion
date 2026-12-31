@@ -13,7 +13,8 @@ def main():
     files = [Path("requirements.txt"), Path("SWAT2025.md"), Path("UNOSAT.md"),
              Path("CONTEXT.md"), Path("DEEP.md"), Path("FLOOD_EVENTS.md")]
     for pattern in ["paper/*.csv", "paper/README.md", "paper/versions.json", "paper/ablation.md",
-                    "paper/robust.md", "paper/extent_audit.md", "paper/events.md", "paper/june.md",
+                    "paper/robust.md", "paper/dropout.md", "paper/reference_audit.md",
+                    "paper/reference_audit_numbers.json", "paper/revision_methods.md", "paper/extent_audit.md", "paper/events.md", "paper/june.md",
                     "references/*.json", "references/gfd_*.csv", "references/gfd_cells.geojson",
                     "references/*events.csv", "references/swat_passes.csv", "src/data/*.py",
                     "src/training/*.py", "src/__init__.py", "src/models/*.py", "tests/test_swat*.py"]:

@@ -21,20 +21,20 @@ def main():
         targets = target_images(profile)
         for features, _ in targets.values():
             features.update(robust_features(features["context"]))
-        for key in ("context", "centered"):
+        for key in ("context", "centered", "local"):
             train_apply(source, y, mask, targets, key)
         for product, (_, scores) in targets.items():
             ctx, centered = scores["cnn_context"], scores["cnn_centered"]
             if not np.allclose(coarsen(ctx, profile), np.load(OUT/f"{product}_{day}_cnn_context.npy")):
                 raise ValueError("Context predictions changed")
             ranks = (rankdata(ctx,axis=None)+rankdata(centered,axis=None)).reshape(ctx.shape)/(2*ctx.size)
-            for key, field in [("centered",centered), ("rank_fusion",ranks)]:
+            for key, field in [("local",scores["cnn_local"]), ("centered",centered), ("rank_fusion",ranks)]:
                 averages[product,day,key] = coarsen(field,profile)
     for product in targets:
         with rasterio.open(ROOT/f"{product}_375m.tif") as ds:
             labels = ds.read(1)
         valid = labels!=255
-        for key in ("centered", "rank_fusion"):
+        for key in ("local", "centered", "rank_fusion"):
             averages[product,"average",key] = (averages[product,DAY,key]+averages[product,JULY,key])/2
             for day in (DAY,JULY,"average"):
                 field = averages[product,day,key]

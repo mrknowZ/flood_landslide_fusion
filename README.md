@@ -2,6 +2,8 @@
 
 **[Flood paper draft](paper/Swat-flood-study.pdf) · [Editable manuscript](paper/Swat-flood-study.docx)** · [Reproduce the experiments](paper/README.md) · [Cross-date scores](paper/transfer.csv)
 
+[Revision tests](paper/revision_methods.md) compare a geometric mean of two CNNs against the context model, direct historical water occurrence and alternatives. The new ranking improved average precision over context on each observed transfer but reduced August recovery at the 2% quota.
+
 The study compares two 2025 Sentinel-2 assessments and two earlier [375 m VIIRS windows](paper/extent_audit.md). A locally centered radar CNN improved over the context CNN on both historical maps. Static water occurrence remained competitive. On withheld August sections the combined CNN ensemble reached 0.2425 mean average precision. In both cross-date tests the local-context CNN outperformed the combined CNN. The July optical and radar observations are over two days apart. These exploratory results measure satellite agreement in one valley.
 
 ## Earlier six-model dashboard

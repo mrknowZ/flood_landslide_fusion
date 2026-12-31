@@ -1,6 +1,12 @@
 # Swat flood study
 
-[Read the seven-page paper](Swat-flood-study.pdf) or edit [the Word document](Swat-flood-study.docx) or [the HTML source](manuscript.html). Open the HTML alongside its figures and print on A4 with CSS page size, background graphics enabled and browser headers off. This is a research draft. No journal submission has been made.
+[Read the nine-page paper](Swat-flood-study.pdf) or edit [the Word document](Swat-flood-study.docx) or [the HTML source](manuscript.html). Open the HTML alongside its figures and print on A4 with CSS page size, background graphics enabled and browser headers off. This is a research draft. No journal submission has been made.
+
+## Internal review and revision
+
+[Simulated review](reviewer_report.md) · [Responses, methods and commands](revision_methods.md) · [Reference audit](reference_audit.md)
+
+The geometric mean improved average precision against the context CNN on the four existing target maps. At 2% review capacity the new method found fewer mapped flood cells in August. The paired spatial ranges for both 2025 AP gains include zero. All four maps informed development. See [scores](score_adjustment.csv) and [matched fits](matched_training.csv) before interpreting the changes.
 
 ## Evidence and replication
 
